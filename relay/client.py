@@ -6,7 +6,7 @@ import tempfile
 from pathlib import Path
 
 from . import WIRE
-from .network import BAD_COMMAND, DENIED, Failure, Traffic, address, bridge, close
+from .network import BAD_COMMAND, DENIED, SHUTDOWN, Failure, Traffic, address, bridge, close
 from .profile import tls_client
 from .sidecar import Sidecar, endpoint, validate
 from .store import write_private
@@ -23,6 +23,7 @@ class Client:
         self.password = profile["local_password"]
         self.server = self.child = self.tmp = None
         self.tasks = set()
+        self.conns = set()
         self.stats = Traffic()
         self.state = "Disconnected"
 
@@ -55,7 +56,7 @@ class Client:
             ssl=self.tls,
             server_hostname="relay.internal",
             ssl_handshake_timeout=5,
-            ssl_shutdown_timeout=1,
+            ssl_shutdown_timeout=SHUTDOWN,
         )
 
     async def probe(self):
@@ -73,12 +74,19 @@ class Client:
         self.state = "Disconnecting"
         if self.server:
             self.server.close()
-            await self.server.wait_closed()
-            self.server = None
+        # A stream whose local application has stopped reading cannot be closed gracefully: its
+        # write buffer never drains, so server.wait_closed() below would wait forever (F-12).
+        # Abort the open connections so the handlers finish and the listener can close.
+        for conn in list(self.conns):
+            with contextlib.suppress(Exception):
+                conn.transport.abort()
         tasks = list(self.tasks)
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
+        if self.server:
+            await self.server.wait_closed()
+            self.server = None
         if self.child and hasattr(self.child, "p"):
             await self.child.stop()
         self.child = None
@@ -93,6 +101,7 @@ class Client:
             await close(w)
             return
         self.tasks.add(task)
+        self.conns.add(w)
         remote = None
         stage = "greeting"
         try:
@@ -130,6 +139,7 @@ class Client:
                     raise Failure(BAD_COMMAND)
                 _, _, raw = await address(r)
                 remote = await self.dial()
+                self.conns.add(remote[1])
                 rr, rw = remote
                 rw.write(self.preface + b"C" + raw)
                 await rw.drain()
@@ -146,6 +156,9 @@ class Client:
                 with contextlib.suppress(OSError):
                     await w.drain()
         finally:
+            self.conns.discard(w)
+            if remote:
+                self.conns.discard(remote[1])
             try:
                 if remote:
                     await close(remote[1])

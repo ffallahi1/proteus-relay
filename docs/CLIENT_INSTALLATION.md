@@ -2,7 +2,7 @@
 
 ## Linux x86-64
 
-On the tested Debian 13 desktop, extract the archive to a directory you control, mark `packages/ProteusRelay` executable if your archive tool discarded permissions, and open it. It bundles Python, Tk and the Rust sidecar. The program needs a graphical X11-compatible session and an executable temporary directory. A first-party package signature and distribution-specific installers are outstanding. An administrator should deliver the package and its checksum over a trusted channel.
+On a Linux desktop (built and tested on Ubuntu 24.04 LTS x86-64; it needs glibc 2.35 or newer), extract the archive to a directory you control, mark `packages/ProteusRelay` executable if your archive tool discarded permissions, and open it. It bundles Python, Tk, the X client libraries and the Rust sidecar, and runs on a graphical desktop without extra packages. The program needs a graphical X11-compatible session and an executable temporary directory. A first-party package signature and distribution-specific installers are outstanding. An administrator should deliver the package and its checksum over a trusted channel.
 
 Request the encrypted `.upclient` file and its separate unlock code from your administrator. The **Import profile** action validates the archive and certificate and saves an encrypted copy. The server selector lists imported profiles. Select one, choose a local port such as 1080, and choose **Connect**. Enter the unlock code. **Connected** means the app completed an authenticated exchange with that server and bound its local listener.
 

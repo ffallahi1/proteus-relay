@@ -1,6 +1,8 @@
 import asyncio
+import contextlib
 import hashlib
 import os
+import signal
 import ssl
 import time
 import tkinter as tk
@@ -178,7 +180,11 @@ class Window:
         if not code:
             return
         try:
-            port = int(self.port.get())
+            try:
+                port = int(self.port.get())
+            except ValueError:
+                # int() of a non-number otherwise surfaced its internal message (baseline F-19).
+                raise ValueError("Choose a port between 1 and 65535.") from None
             if not 1 <= port <= 65535:
                 raise ValueError("Choose a port between 1 and 65535.")
             with self.profiles[self.selected.get()].open("rb") as f:
@@ -262,7 +268,14 @@ class Window:
 
 def main():
     root = tk.Tk()
-    Window(root)
+    window = Window(root)
+    # A logout or shutdown sends SIGTERM (and SIGHUP). Route it through the normal close path so the
+    # session is torn down and the decrypted specification is removed (baseline F-15); tick() then
+    # disconnects and destroys the window.
+    for sig in (signal.SIGTERM, getattr(signal, "SIGHUP", None)):
+        if sig is not None:
+            with contextlib.suppress(ValueError, OSError, AttributeError):
+                signal.signal(sig, lambda *_: root.after(0, window.exit))
     root.mainloop()
 
 

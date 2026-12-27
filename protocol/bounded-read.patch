@@ -1,0 +1,65 @@
+diff --git a/src/lang/interpreter/io.rs b/src/lang/interpreter/io.rs
+index 77a8180..9249d2e 100644
+--- a/src/lang/interpreter/io.rs
++++ b/src/lang/interpreter/io.rs
+@@ -197,19 +197,24 @@ where
+             return Err(e.clone());
+         }
+ 
+-        // Here we need to pre-allocate with the exactly requested len.
+-        let mut buf = BytesMut::with_capacity(len);
+-        buf.resize(len, 0);
+-        match self.src.read_exact(&mut buf).await {
+-            Ok(_) => Ok(self.read_ok(buf)),
+-            Err(e) => match e.kind() {
+-                // If we are trying to read the len field of the next message,
+-                // but the other end doesn't want to send any more messages, we
+-                // consider that an expected eof.
+-                io::ErrorKind::UnexpectedEof => Err(self.read_eof()),
+-                _ => Err(self.src_err(e)),
+-            },
++        // The length may be a field sent by an unauthenticated peer, so never allocate the
++        // announced size up front. Ordinary records take one read. For a longer one the
++        // buffer doubles each time the peer has filled it.
++        let mut buf = BytesMut::new();
++        while buf.len() < len {
++            let start = buf.len();
++            buf.resize(len.min((2 * start).max(4 * CHUNK_SIZE)), 0);
++            if let Err(e) = self.src.read_exact(&mut buf[start..]).await {
++                return Err(match e.kind() {
++                    // If we are trying to read the len field of the next message,
++                    // but the other end doesn't want to send any more messages, we
++                    // consider that an expected eof.
++                    io::ErrorKind::UnexpectedEof => self.read_eof(),
++                    _ => self.src_err(e),
++                });
++            }
+         }
++        Ok(self.read_ok(buf))
+     }
+ 
+     fn dst_err(&mut self, error: std::io::Error) -> self::Error {
+@@ -290,6 +295,23 @@ pub mod tests {
+         bytes_mut_read_buf_limit(16, 1024).await;
+     }
+ 
++    #[tokio::test]
++    async fn read_exact_allocates_for_received_bytes_only() {
++        // 1 PiB is announced and three bytes arrive. Allocating up front would abort.
++        let reader = Builder::new().read(b"abc").build();
++        let mut stream = IoStream::new(reader, Vec::new());
++        assert!(matches!(
++            stream.read_exact(1 << 50).await,
++            Err(super::Error::Eof)
++        ));
++
++        // A record that needs several reads still arrives whole and in order.
++        let payload = util::payload(20 * crate::net::CHUNK_SIZE + 7);
++        let reader = Builder::new().read(&payload).build();
++        let mut stream = IoStream::new(reader, Vec::new());
++        assert_eq!(stream.read_exact(payload.len()).await.unwrap(), payload);
++    }
++
+     async fn bytes_mut_read_exact(payload_len: usize, buf_limit: usize) {
+         assert!(buf_limit <= payload_len);
+ 

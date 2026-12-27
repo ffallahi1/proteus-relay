@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory(dir=build) as tmp:
     source = Path(tmp) / "proteus"
     shutil.copytree(root / "vendor" / "proteus", source)
     subprocess.run(["git", "init", "--quiet"], cwd=source, check=True)
-    for patch in ["dispatch.patch", "dependencies.patch"]:
+    for patch in ["dispatch.patch", "dependencies.patch", "bounded-read.patch"]:
         subprocess.run(
             ["git", "apply", "--whitespace=error", str(root / "protocol" / patch)],
             cwd=source,

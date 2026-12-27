@@ -25,6 +25,9 @@ def validate(path):
             stderr=subprocess.DEVNULL,
             timeout=15,
             check=True,
+            # CREATE_NO_WINDOW (0 off Windows): the console transport otherwise opens a window
+            # when the windowed desktop app launches it (baseline F-17).
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             env=os.environ | {"TOKIO_WORKER_THREADS": "2"},
         )
     except (subprocess.SubprocessError, OSError) as e:
@@ -52,6 +55,9 @@ class Sidecar:
             stdin=asyncio.subprocess.PIPE,
             stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.DEVNULL,
+            # CREATE_NO_WINDOW (0 off Windows): keep the console transport from opening a window
+            # on Connect under the windowed desktop app (baseline F-17).
+            creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0),
             env=os.environ | {"TOKIO_WORKER_THREADS": "2"},
         )
         try:

@@ -149,13 +149,19 @@ def app_for(store, gateway):
     def issue(data: NewDevice):
         try:
             did, file, code = provision(store, gateway.digest, data.user_id, data.label, data.days)
-        except sqlite3.IntegrityError:
+        except (sqlite3.IntegrityError, OverflowError):
+            # OverflowError: a user_id past 64 bits, which no user can have (baseline F-14).
             raise HTTPException(404, "Unknown user") from None
         return {"id": did, "profile": base64.b64encode(file).decode(), "unlock_code": code}
 
     @app.delete("/api/devices/{device_id}")
     def revoke(device_id: int):
-        if not store.revoke(device_id):
+        try:
+            revoked = store.revoke(device_id)
+        except OverflowError:
+            # A device_id past 64 bits, which no device can have (baseline F-14).
+            revoked = False
+        if not revoked:
             raise HTTPException(404, "Unknown device")
         return {"revoked": True}
 

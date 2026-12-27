@@ -25,7 +25,7 @@ jobs:
           cp -r vendor/proteus "$RUNNER_TEMP/proteus"
           cd "$RUNNER_TEMP/proteus"
           git init -q
-          git apply "$GITHUB_WORKSPACE/protocol/dispatch.patch" "$GITHUB_WORKSPACE/protocol/dependencies.patch"
+          git apply "$GITHUB_WORKSPACE/protocol/dispatch.patch" "$GITHUB_WORKSPACE/protocol/dependencies.patch" "$GITHUB_WORKSPACE/protocol/bounded-read.patch"
           cp "$GITHUB_WORKSPACE/protocol/fixed.rs" src/cli/fixed.rs
           rustup component add rustfmt clippy
           rustfmt --edition 2024 --check src/cli/fixed.rs

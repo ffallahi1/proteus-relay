@@ -11,6 +11,12 @@ from . import WIRE
 from .profile import tls_server
 
 CHUNK = 16384
+# Seconds asyncio may spend flushing a completed session's final TLS records before it aborts
+# the connection and discards whatever is still buffered. One second was too short for a peer
+# that reads slowly, so the tail of a half-closed transfer was lost without an error (F-10).
+# A peer that stalls outright is still bounded by the 120 s idle limit in bridge() and, on the
+# server, by the transport's 30 s drain after the gateway closes.
+SHUTDOWN = 30
 OK = 0
 DENIED = 2
 UNREACHABLE = 4
@@ -200,7 +206,7 @@ class Gateway:
             0,
             ssl=tls_server(self.store.root),
             ssl_handshake_timeout=5,
-            ssl_shutdown_timeout=1,
+            ssl_shutdown_timeout=SHUTDOWN,
         )
         self.watch = asyncio.create_task(self.guard())
         return self.server.sockets[0].getsockname()[1]
@@ -242,12 +248,6 @@ class Gateway:
                 if not auth:
                     raise Failure(DENIED)
                 did, uid = auth
-                start, count = self.recent.get(did, (time.monotonic(), 0))
-                if time.monotonic() - start >= 60:
-                    start, count = time.monotonic(), 0
-                if count >= 120:
-                    raise Failure(DENIED)
-                self.recent[did] = (start, count + 1)
                 op = await r.readexactly(1)
                 if op == b"P":
                     w.write(b"\0")
@@ -255,6 +255,12 @@ class Gateway:
                     return
                 if op != b"C":
                     raise Failure(BAD_COMMAND)
+                start, count = self.recent.get(did, (time.monotonic(), 0))
+                if time.monotonic() - start >= 60:
+                    start, count = time.monotonic(), 0
+                if count >= 120:
+                    raise Failure(DENIED)
+                self.recent[did] = (start, count + 1)
                 if self.users[uid] >= 8 or len(self.sessions) >= 48:
                     raise Failure(DENIED)
                 self.sessions[task] = (token, uid)
@@ -270,6 +276,15 @@ class Gateway:
                 w.write(bytes([e.code if isinstance(e, Failure) else UNREACHABLE]))
                 with contextlib.suppress(OSError):
                     await w.drain()
+        except asyncio.CancelledError:
+            # Revocation (guard) or shutdown cancels the session. Abort rather than close
+            # gracefully: the peer may be gone, and the longer F-10 shutdown would otherwise hold
+            # the transport slot until it expires. A normal completion below still lingers to flush.
+            for conn in (dest[1] if dest else None, w):
+                if conn is not None:
+                    with contextlib.suppress(Exception):
+                        conn.transport.abort()
+            raise
         finally:
             if task in self.sessions:
                 _, uid = self.sessions.pop(task)

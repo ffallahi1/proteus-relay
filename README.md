@@ -1,4 +1,4 @@
-# Proteus Relay 0.1.0
+# Proteus Relay 0.1.2
 
 **Functional research prototype — not independently validated for production use.**
 
@@ -6,7 +6,7 @@ This repository contains a self-hosted, per-application TCP proxy. The Linux des
 
 ## Try it on one Linux computer
 
-The included binaries were built on **Debian 13 x86-64**. Use a graphical Linux session for the desktop app. For the server, install Git, curl, uv and CPython 3.12, or allow uv to install Python 3.12. In the extracted repository run the following commands.
+The included binaries were built on **Ubuntu 24.04 LTS x86-64** (glibc 2.39); the transport needs glibc 2.34 or newer and the desktop 2.35 or newer. Use a graphical Linux session for the desktop app. For the server, install Git, curl, uv and CPython 3.12, or allow uv to install Python 3.12. In the extracted repository run the following commands.
 
 ```sh
 chmod +x run scripts/install.sh bin/proteus packages/ProteusRelay
@@ -29,7 +29,7 @@ The demo grants access only to its controlled local endpoint. For a persistent i
 
 ## What has been verified
 
-The unmodified upstream runtimes transferred random bytes over real TCP sockets with three separate generated specifications. The integrated service carried HTTP, HTTPS and concurrent streams. Tests exercised remote DNS, half-close, credential expiry, active revocation, destination checks, restart, management permissions, backup and restore. The release includes a Linux desktop executable, Linux transport binary, server wheel, source, tests and build scripts. The Windows build workflow requires a Windows runner. See the [release verification](docs/RELEASE_STATUS.md), [test evidence](evidence/) and [performance measurements](docs/PERFORMANCE.md).
+The unmodified upstream runtimes transferred random bytes over real TCP sockets with three separate generated specifications. The integrated service carried HTTP, HTTPS and concurrent streams. Tests exercised remote DNS, half-close, credential expiry, active revocation, destination checks, restart, management permissions, backup and restore. The release includes a Linux desktop executable, Linux transport binary, server wheel, source, tests and build scripts. Version 0.1.1 corrected six defects, three of them severe; version 0.1.2 adds ten more corrections found in an independent verification and documents one open limitation (F-16). See the [changelog](docs/CHANGELOG.md). A separate archive holds the portable Windows client. See the [release verification](docs/RELEASE_STATUS.md), [test evidence](evidence/) and [performance measurements](docs/PERFORMANCE.md).
 
 ## Operator and developer guides
 
@@ -44,6 +44,7 @@ The unmodified upstream runtimes transferred random bytes over real TCP sockets 
 | Understand upstream behavior and research assumptions | [Upstream analysis](docs/UPSTREAM_ANALYSIS.md) |
 | Evaluate risks | [Security model](docs/SECURITY_MODEL.md), [threat model](docs/THREAT_MODEL.md), [privacy](docs/PRIVACY.md), [review](docs/SECURITY_REVIEW.md) |
 | Reproduce or extend the project | [Testing](docs/TESTING.md), [development](docs/DEVELOPER_GUIDE.md), [API](docs/API.md) |
+| See what changed and what is still open | [Changelog](docs/CHANGELOG.md) |
 | Diagnose connection failures | [Troubleshooting](docs/TROUBLESHOOTING.md) |
 
 A restore invalidates device credentials from the backup. An administrator must issue fresh profiles before restored users can reconnect. Browser traffic outside the configured proxy, UDP, WebRTC and applications using their own DNS can use the ordinary network. A relay operator can observe destination addresses. Real-world censorship resistance, anonymity, capacity under attack and operational suitability for at-risk users remain unverified.

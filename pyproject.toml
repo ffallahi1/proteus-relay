@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "proteus-relay-service"
-version = "0.1.0"
+version = "0.1.2"
 requires-python = ">=3.12,<3.15"
 description = "Authenticated desktop TCP proxy using the UPGen and Proteus research transport"
 dynamic = ["dependencies"]
 
 [project.scripts]
-proteus-relay = "relay.cli:main"
+proteus-relay = "relay.cli:run"
 
 [project.gui-scripts]
 proteus-relay-desktop = "relay.desktop:main"

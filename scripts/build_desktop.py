@@ -10,8 +10,11 @@ binary = root / "bin" / ("proteus.exe" if os.name == "nt" else "proteus")
 extra = []
 if sys.platform == "linux":
     lib = Path(sys.base_prefix) / "lib"
-    for dep in sorted(set(lib.glob("libtcl*.so"))):
-        extra.extend(["--add-binary", f"{dep}:."])
+    # libxcb.so.1 is loaded by the bundled libX11 at run time; PyInstaller's static scan misses it,
+    # so the 0.1.1 build needed the system's copy and failed on a host without it (baseline F-20).
+    for pattern in ("libtcl*.so", "libxcb.so.1"):
+        for dep in sorted(set(lib.glob(pattern))):
+            extra.extend(["--add-binary", f"{dep}:."])
 subprocess.run(
     [
         sys.executable,

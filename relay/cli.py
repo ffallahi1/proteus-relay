@@ -4,6 +4,7 @@ import contextlib
 import getpass
 import ipaddress
 import shutil
+import signal
 import sqlite3
 import tempfile
 from pathlib import Path
@@ -28,6 +29,14 @@ async def serve(store, listen, admin, lab_ports, deny):
     gateway = Gateway(store, digest, Policy(cfg["endpoint"], lab_ports, deny))
     inner = await gateway.start()
     child = Sidecar()
+    stopping = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    # SIGHUP reaches the service when the controlling terminal or SSH session closes; without it
+    # the running specification was left in the state directory (baseline F-13), like F-07's SIGTERM.
+    for sig in (signal.SIGTERM, signal.SIGINT, getattr(signal, "SIGHUP", None)):
+        if sig is not None:
+            with contextlib.suppress(NotImplementedError):
+                loop.add_signal_handler(sig, stopping.set)
     try:
         with tempfile.TemporaryDirectory(dir=store.root) as temp:
             psf = Path(temp) / "live.psf"
@@ -51,6 +60,7 @@ async def serve(store, listen, admin, lab_ports, deny):
             )
             api_task = asyncio.create_task(api.serve())
             child_task = asyncio.create_task(child.p.wait())
+            stop_task = asyncio.create_task(stopping.wait())
             try:
                 while not api.started and not api_task.done():
                     await asyncio.sleep(0.025)
@@ -60,12 +70,14 @@ async def serve(store, listen, admin, lab_ports, deny):
                     f"Ready: data {listen_port}, management https://127.0.0.1:{admin}", flush=True
                 )
                 done, _ = await asyncio.wait(
-                    [api_task, child_task], return_when=asyncio.FIRST_COMPLETED
+                    [api_task, child_task, stop_task], return_when=asyncio.FIRST_COMPLETED
                 )
                 if child_task in done:
                     raise RuntimeError("Transport stopped")
-                await api_task
+                if stop_task not in done:
+                    await api_task
             finally:
+                stop_task.cancel()
                 api.should_exit = True
                 await child.stop()
                 await asyncio.gather(child_task, api_task, return_exceptions=True)
@@ -117,12 +129,26 @@ def load_profile(path, password):
 async def client_cli(profile, port, allow_local):
     client = Client(profile, allow_local)
     bound = await client.start(port)
+    # SIGINT already reaches the finally through KeyboardInterrupt. SIGTERM and SIGHUP (a logout or
+    # shutdown) otherwise stop the process without cleanup, leaving the decrypted specification on
+    # disk (baseline F-15). Make them end the wait so the finally runs stop().
+    stopping = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    for sig in (signal.SIGTERM, getattr(signal, "SIGHUP", None)):
+        if sig is not None:
+            with contextlib.suppress(NotImplementedError):
+                loop.add_signal_handler(sig, stopping.set)
     try:
         print(f"SOCKS5 127.0.0.1:{bound}", flush=True)
         if not allow_local:
             print(f"User relay, password {client.password}", flush=True)
-        await client.child.p.wait()
-        raise RuntimeError("Transport stopped")
+        ended = asyncio.create_task(client.child.p.wait())
+        signalled = asyncio.create_task(stopping.wait())
+        done, _ = await asyncio.wait({ended, signalled}, return_when=asyncio.FIRST_COMPLETED)
+        signalled.cancel()
+        ended.cancel()
+        if ended in done:
+            raise RuntimeError("Transport stopped")
     finally:
         await client.stop()
 
@@ -220,10 +246,18 @@ def main(argv=None):
         desktop()
 
 
-if __name__ == "__main__":
+def run(argv=None):
+    # Console-script and `python -m` entry point. The installed `proteus-relay` command and `./run`
+    # called main() directly and printed a full traceback for expected errors such as a port in use
+    # or a duplicate name (baseline F-18); the friendly handling lived only here. main() still raises,
+    # so the in-process tests that assert on exceptions are unaffected.
     try:
-        main()
+        main(argv)
     except KeyboardInterrupt:
         pass
     except (OSError, ValueError, RuntimeError, KeyError, sqlite3.Error) as e:
         raise SystemExit(str(e))
+
+
+if __name__ == "__main__":
+    run()

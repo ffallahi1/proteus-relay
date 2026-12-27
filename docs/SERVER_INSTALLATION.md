@@ -2,7 +2,7 @@
 
 ## Supported and tested environment
 
-The bundled release was built and exercised on Debian 13 x86-64 with glibc 2.41 and CPython 3.12.14. The included native Linux installer is per directory and uses uv to install hash-pinned Python packages. The wheel is pure Python and requires its matching external Rust executable. Ubuntu 24.04 LTS and other Linux targets should rebuild the Rust sidecar locally and run the acceptance suite before use. Do not assume an ELF built against a newer glibc will start on an older host.
+The bundled release was built on Ubuntu 24.04 LTS x86-64 (glibc 2.39) with CPython 3.12, and a server installed from it was exercised on Ubuntu 24.04 under systemd. The transport binary needs glibc 2.34 or newer and the desktop 2.35 or newer. The included native Linux installer is per directory and uses uv to install hash-pinned Python packages. The wheel is pure Python and requires its matching external Rust executable. On an older host, or to be certain, rebuild the Rust sidecar locally and run the acceptance suite before use. Do not assume an ELF built against a newer glibc will start on an older host.
 
 Start with a single Linux host. The sample service budget is 384 MiB for the **running gateway**, 64 tasks and 1,024 file descriptors. Measure against your workload. Generating or building on a different machine keeps Torch, Cargo and compilers off the server. Reserve several GB for those development tools and their caches. No cloud services or paid dependencies are required.
 
@@ -34,7 +34,7 @@ For a separate authorized host, choose its reachable numeric address in `init --
 
 ## Optional system service
 
-Place the read-only application tree in `/opt/proteus-relay`. Create an unprivileged system account named `proteus-relay`, install the runtime there and prepare `/var/lib/proteus-relay` with owner `proteus-relay` and mode 0700. Run the preceding initialization, stage, activate and issuance commands as that user with `--state /var/lib/proteus-relay/state`. Copy `deployment/proteus-relay.service` into the system unit directory. Then run:
+Place the read-only application tree in `/opt/proteus-relay`. Create an unprivileged system account named `proteus-relay`, install the runtime there and prepare `/var/lib/proteus-relay` with owner `proteus-relay` and mode 0700. The `umask 077` shown earlier is for the private state directory; it must not be in effect when you install into the shared `/opt/proteus-relay`, or the virtual environment becomes unreadable by the service account and the service cannot start. Install `/opt/proteus-relay` under a umask such as 022, or afterwards run `chmod -R a+rX /opt/proteus-relay`. Run the preceding initialization, stage, activate and issuance commands as the `proteus-relay` user with `--state /var/lib/proteus-relay/state`. Copy `deployment/proteus-relay.service` into the system unit directory. Then run:
 
 ```sh
 sudo systemctl daemon-reload
@@ -42,7 +42,7 @@ sudo systemctl enable --now proteus-relay.service
 systemctl status proteus-relay.service
 ```
 
-The supplied unit binds loopback. An operator can override the data listener at deployment time. The supervisor exits if the sidecar exits. systemd applies restart, privilege, memory and file-system limits. The release was tested with ordinary Linux processes. A boot under Ubuntu/systemd remains an acceptance check.
+The supplied unit binds loopback. An operator can override the data listener at deployment time. The supervisor exits if the sidecar exits. systemd applies restart, privilege, memory and file-system limits. For 0.1.2 a server installed this way was exercised on Ubuntu 24.04 under systemd: enable, start, stop, restart, process and transport crash recovery, reboot persistence, a clean SIGTERM, the memory limit and IPv6 egress. The default `MemoryMax=384M` is a sample; a sustained unauthenticated data flood can still reach it (known issue F-16), so limit simultaneous connections per source in front of a public listener.
 
 ## Optional Compose configuration
 
