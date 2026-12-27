@@ -1,19 +1,64 @@
-# Operations
+# Operating a server
 
-**Health.** Query the authenticated status endpoint. It reports application and wire versions, the loaded and selected PSF digests, live session count, aggregate payload counters and lab mode. Counts reset at restart. An authenticated client probe verifies the transport path. For a complete readiness check, fetch a controlled endpoint through the local SOCKS listener. The server registry is inventory only. Additional nodes have their own state, transport listener and dashboard.
+Tasks after the [installation](LINUX.md). `DIR` stands for the state folder.
 
-**Enrollment.** Sign in as admin. Create a user, select the user, give the device a descriptive name and choose an expiry. **Issue profile** downloads the encrypted bundle and shows the unlock code once. Record which device ID was issued. If delivery fails or the code is lost, revoke that device, then issue another. No recovery mechanism stores the plaintext token. The observer role can read health, inventory and audit events. The operating-system account owning the database is a trusted administrator.
+## Is it working?
 
-**Revocation and rotation.** Use the dashboard or `./run --state DIR revoke ID`. New admissions fail immediately after the database commit. A one-second periodic check cancels active sessions; scheduler delay or a busy database can extend that interval. For routine rotation, issue a new device, verify its first connection, then revoke the old one. After suspected compromise, revoke immediately. To reset a staff password use `reset-staff admin` or `reset-staff observer`, store the printed secret safely, and restart to invalidate cached authentication.
+* `GET /api/status` or the first line of the [dashboard](API_AND_DASHBOARD.md#dashboard): version, running specification, sessions.
+* The best test is a real one: connect a client and request a page.
 
-**Backups.** Run `./run --state relay-state backup private-backup`. SQLite's online backup API takes a consistent snapshot, and the command verifies database integrity and the certificate/key pair before publishing a new directory. The backup contains the TLS private key and PSFs. Encrypt storage using your organization's trusted backup system, limit access and keep a retention policy. Separately save the release checksum, unit overrides, egress ACLs and deployment settings.
+The byte counters start at zero with every start of the server.
 
-**Recovery.** Stop the service. Run `./run --state recovered-state restore private-backup`. Every restored device is disabled so an older backup cannot resurrect revoked access. Verify the digest and health, reset staff passwords if their history is uncertain, issue fresh profiles, and switch the service's state path when ready. The original database and backup remain available. Never run two active gateways against a restored clone with the same credentials.
+## Users and devices
 
-**Updates.** Download the reviewed release over an authenticated channel, verify its trusted digest, install it into a separate directory, run its tests and back up state. For a compatible binary update, switch the service manager to the new application directory and restart. The service applies the v1→v2 schema migration transactionally. If rolling back across an incompatible schema, restore into a separate state directory using a compatible program, then reprovision affected devices. Desktop updates are manual. The release has no signing service or background updater.
+One user can have several devices. Issue a profile for each device, not one for all, so that you can revoke a lost device alone.
 
-**Certificate rollover.** The initial leaf is valid for one year. Track its expiry with `openssl x509 -in STATE/server.pem -noout -enddate`. To replace the identity in this release, provision a new node in a separate state directory, test it, issue profiles carrying its new trust anchor and retire the old instance. A stolen key requires revocation and replacement. Avoid editing a live key/certificate pair in place.
+* **Lost or suspicious device:** revoke it at once.
+* **Planned renewal:** issue a new profile, let the user test it, then revoke the old device.
+* **Lost unlock code:** revoke and issue again.
 
-**Audit retention.** The dashboard displays the 100 newest events. Events and customer/device records remain in SQLite until the operator retires that state. There is no automatic purge. Process logs omit browsing destinations; avoid enabling upstream trace logging on a deployed node. Use OS disk protection and an explicit backup retention period.
+## Backup and restore
 
-**Uninstall.** Stop and disable the service, remove its unit, reload systemd and remove the program directory. Revoke issued credentials and secure or destroy state/backups according to your retention requirements. The installer does not create global Python packages or alter the firewall.
+```sh
+./run --state DIR backup /secure/place/relay-backup
+```
+
+The target folder must not exist. The command copies the database consistently while the server runs, checks it and adds certificate and key.
+
+**The backup contains the private key of the server.** Encrypt the place where you keep it and limit the access. Keep a copy of your systemd unit and firewall rules separately; they are not in the backup.
+
+Restore into a **new** folder, with the server stopped:
+
+```sh
+./run --state DIR-restored restore /secure/place/relay-backup
+```
+
+All devices in the restored copy are disabled. Otherwise an old backup would bring back devices that you have revoked in the meantime. Issue new profiles. Reset the staff passwords if the backup is old. Never run two servers with copies of the same state.
+
+## Update
+
+Read the [changelog](../CHANGELOG.md), make a backup, install the new version in a new folder and start it with the same state folder. See [upgrade](INSTALLATION.md#upgrade).
+
+## Certificate
+
+The certificate is valid for one year. Show the end:
+
+```sh
+openssl x509 -in DIR/server.pem -noout -enddate
+```
+
+There is no renewal in place. Set up a new state folder with `init`, issue new profiles and retire the old one. Do the same if the private key may have been copied.
+
+## Records
+
+* The dashboard shows the last 100 administrative actions. Older ones stay in the database. There is no automatic deletion.
+* The server does not record which websites users visit. The Proteus process runs without a log. The operating system, a firewall, the name resolver or the network can keep their own records.
+
+## After a problem
+
+| What happened | What to do |
+|---|---|
+| A profile or token was seen by others | Revoke the device, issue a new one |
+| A staff password was seen by others | `reset-staff`, then restart the server |
+| The private key or the state folder was copied | New state folder, new profiles, retire the old server |
+| The specification became known | [Change the specification](UPGEN.md#change-the-specification) |

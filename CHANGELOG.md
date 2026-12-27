@@ -1,5 +1,19 @@
 # Changelog
 
+All releases of Proteus Relay, newest first. Findings have fixed numbers (F-01, F-02, …) that are used in all documents. Corrections of earlier statements stay visible here.
+
+## Notes after the release of 0.1.3 (27 December 2026)
+
+The program files of 0.1.3 are unchanged. These points were found while the project was prepared for publication:
+
+* **License texts missing in the archive.** `packages/ProteusRelay` in `proteus-relay-0.1.3.zip` contains GNU Readline (GPL-3.0) and other libraries without their license texts. The texts are now in [`licenses/linux-desktop/`](licenses/linux-desktop/README.md) and in an additional file of the release.
+* **New vulnerabilities in a package of the specification generator.** `filelock` 4.2.1 should be replaced by 4.3.0 or newer. Not corrected yet. Server and clients do not contain it; see the [security policy](SECURITY.md#notices-about-dependencies).
+* **Older OpenSSL versions in the desktop programs.** The Linux program contains 3.6.5 from a series that is no longer supported, the Windows package 3.5.9. Not corrected yet; see the [security policy](SECURITY.md#notices-about-dependencies).
+* **A dependency notice.** Scanners report RUSTSEC-2026-0620 for `curve25519-dalek` 4.1.3. It does not apply to the released programs; see the [security policy](SECURITY.md#notices-about-dependencies). `SECURITY_REVIEW.md` in the archive says that the last scan had no findings. That was true for the scan of November.
+* **Unclear messages of the command-line client.** It ends without a message if the server cannot be reached, and with a long Python error if the device is revoked or expired. F-18 in 0.1.2 corrected only other cases. Not corrected yet.
+* **Two workflow files in the archive were never run**, and one of their checks is known to stop. The repository has a [new one](docs/DEVELOPMENT.md#checks-on-github).
+* The documents were reorganized for the repository. Files such as `docs/RELEASE_STATUS.md`, which the entries below mention, exist only in the archive and in the Git history.
+
 ## 0.1.3 (25 December 2026)
 
 A small correction release for 0.1.2. It corrects two mistakes that 0.1.2 introduced, completes its correction F-15 and takes back statements in its documents that were wrong. The wire version, database schema, profile format and configuration are unchanged; clients and servers from 0.1.0 to 0.1.3 work together.
@@ -11,7 +25,7 @@ A small correction release for 0.1.2. It corrects two mistakes that 0.1.2 introd
 | F-24 | Medium | Wrong statements in the 0.1.2 documents. They said that a limit on simultaneous connections per source protects against F-16, and that a test had shown it. The limit was tested only against the connection floods of F-01. They also called the verification independent; it was done by the party that made the corrections. Several statements about Windows were outdated. | Documents |
 | F-25 | Low | **Introduced by 0.1.2.** Its new tests imported modules that exist only on Linux, so the test step of the Windows build could not start. Tests that need POSIX signals are now skipped on Windows. | `tests/test_regressions.py` |
 
-The Windows package of 0.1.2 was run on Windows itself for the first time: Windows 11 Home x64 (26H2, build 26300), with a standard user account, 125 % display scaling, Defender and Smart App Control switched on. All 37 checks passed; the [release status](RELEASE_STATUS.md) lists what they covered. The same run confirmed F-10, F-12 and F-17 on Windows with the 0.1.1 client and their correction with 0.1.2.
+The Windows package of 0.1.2 was run on Windows itself for the first time: Windows 11 Home x64 (26H2, build 26300), with a standard user account, 125 % display scaling, Defender and Smart App Control switched on. All 37 checks passed; the [release status](docs/VERIFICATION.md) lists what they covered. The same run confirmed F-10, F-12 and F-17 on Windows with the 0.1.1 client and their correction with 0.1.2.
 
 `tests/test_regressions.py` adds tests for F-22 and F-23; both fail on 0.1.2.
 
