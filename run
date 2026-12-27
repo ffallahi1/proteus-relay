@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+base=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+export RELAY_PROTEUS="$base/bin/proteus"
+exec "$base/.venv/bin/proteus-relay" "$@"

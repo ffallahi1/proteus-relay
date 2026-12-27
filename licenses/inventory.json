@@ -1,0 +1,1531 @@
+[
+  {
+    "package": "aead",
+    "version": "0.5.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/aead-0.5.2_LICENSE-APACHE",
+      "notices/aead-0.5.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "aho-corasick",
+    "version": "1.1.4",
+    "license": "Unlicense OR MIT",
+    "files": [
+      "notices/aho-corasick-1.1.4_COPYING",
+      "notices/aho-corasick-1.1.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anstream",
+    "version": "1.0.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anstream-1.0.0_LICENSE-APACHE",
+      "notices/anstream-1.0.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anstyle",
+    "version": "1.0.14",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anstyle-1.0.14_LICENSE-APACHE",
+      "notices/anstyle-1.0.14_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anstyle-parse",
+    "version": "1.0.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anstyle-parse-1.0.0_LICENSE-APACHE",
+      "notices/anstyle-parse-1.0.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anstyle-query",
+    "version": "1.1.5",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anstyle-query-1.1.5_LICENSE-APACHE",
+      "notices/anstyle-query-1.1.5_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anstyle-wincon",
+    "version": "3.0.11",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anstyle-wincon-3.0.11_LICENSE-APACHE",
+      "notices/anstyle-wincon-3.0.11_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "anyhow",
+    "version": "1.0.103",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/anyhow-1.0.103_LICENSE-APACHE",
+      "notices/anyhow-1.0.103_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "asn1",
+    "version": "0.23.1",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/asn1-0.23.1_LICENSE"
+    ]
+  },
+  {
+    "package": "asn1_derive",
+    "version": "0.23.1",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/asn1_derive-0.23.1_LICENSE"
+    ]
+  },
+  {
+    "package": "async-trait",
+    "version": "0.1.89",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/async-trait-0.1.89_LICENSE-APACHE",
+      "notices/async-trait-0.1.89_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "base64",
+    "version": "0.22.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/base64-0.22.1_LICENSE-APACHE",
+      "notices/base64-0.22.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "bitflags",
+    "version": "1.3.2",
+    "license": "MIT/Apache-2.0",
+    "files": [
+      "notices/bitflags-1.3.2_LICENSE-APACHE",
+      "notices/bitflags-1.3.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "block-buffer",
+    "version": "0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/block-buffer-0.10.4_LICENSE-APACHE",
+      "notices/block-buffer-0.10.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "bytes",
+    "version": "1.12.1",
+    "license": "MIT",
+    "files": [
+      "notices/bytes-1.12.1_LICENSE"
+    ]
+  },
+  {
+    "package": "cfg-if",
+    "version": "1.0.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/cfg-if-1.0.4_LICENSE-APACHE",
+      "notices/cfg-if-1.0.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "chacha20",
+    "version": "0.9.1",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/chacha20-0.9.1_LICENSE-APACHE",
+      "notices/chacha20-0.9.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "chacha20",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/chacha20-0.10.2_LICENSE-APACHE",
+      "notices/chacha20-0.10.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "chacha20poly1305",
+    "version": "0.10.1",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/chacha20poly1305-0.10.1_LICENSE-APACHE",
+      "notices/chacha20poly1305-0.10.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "cipher",
+    "version": "0.4.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/cipher-0.4.4_LICENSE-APACHE",
+      "notices/cipher-0.4.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "clap",
+    "version": "4.6.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/clap-4.6.1_LICENSE-APACHE",
+      "notices/clap-4.6.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "clap_builder",
+    "version": "4.6.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/clap_builder-4.6.0_LICENSE-APACHE",
+      "notices/clap_builder-4.6.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "clap_derive",
+    "version": "4.6.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/clap_derive-4.6.1_LICENSE-APACHE",
+      "notices/clap_derive-4.6.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "clap_lex",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/clap_lex-1.1.0_LICENSE-APACHE",
+      "notices/clap_lex-1.1.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "colorchoice",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/colorchoice-1.0.5_LICENSE-APACHE",
+      "notices/colorchoice-1.0.5_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "cpufeatures",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/cpufeatures-0.2.17_LICENSE-APACHE",
+      "notices/cpufeatures-0.2.17_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "cpufeatures",
+    "version": "0.3.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/cpufeatures-0.3.0_LICENSE-APACHE",
+      "notices/cpufeatures-0.3.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "crypto-common",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/crypto-common-0.1.7_LICENSE-APACHE",
+      "notices/crypto-common-0.1.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "curve25519-dalek",
+    "version": "4.1.3",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/curve25519-dalek-4.1.3_LICENSE"
+    ]
+  },
+  {
+    "package": "curve25519-dalek-derive",
+    "version": "0.1.1",
+    "license": "MIT/Apache-2.0",
+    "files": [
+      "notices/curve25519-dalek-derive-0.1.1_LICENSE-APACHE",
+      "notices/curve25519-dalek-derive-0.1.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "defmt",
+    "version": "1.1.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/defmt-1.1.1_LICENSE-APACHE",
+      "notices/defmt-1.1.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "defmt-macros",
+    "version": "1.1.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/defmt-macros-1.1.1_LICENSE-APACHE",
+      "notices/defmt-macros-1.1.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "defmt-parser",
+    "version": "1.0.0",
+    "license": "MIT OR Apache-2.0",
+    "files": []
+  },
+  {
+    "package": "digest",
+    "version": "0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/digest-0.10.7_LICENSE-APACHE",
+      "notices/digest-0.10.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "either",
+    "version": "1.16.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/either-1.16.0_LICENSE-APACHE",
+      "notices/either-1.16.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "enum-from",
+    "version": "0.1.0",
+    "license": "see upstream notice",
+    "files": [
+      "notices/enum-from-0.1.0_Proteus.txt"
+    ]
+  },
+  {
+    "package": "env_filter",
+    "version": "2.0.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/env_filter-2.0.0_LICENSE-APACHE",
+      "notices/env_filter-2.0.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "env_logger",
+    "version": "0.11.11",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/env_logger-0.11.11_LICENSE-APACHE",
+      "notices/env_logger-0.11.11_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "equivalent",
+    "version": "1.0.2",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/equivalent-1.0.2_LICENSE-APACHE",
+      "notices/equivalent-1.0.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fast-socks5",
+    "version": "1.0.0",
+    "license": "MIT",
+    "files": [
+      "notices/fast-socks5-1.0.0_LICENSE"
+    ]
+  },
+  {
+    "package": "fiat-crypto",
+    "version": "0.2.9",
+    "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+    "files": [
+      "notices/fiat-crypto-0.2.9_COPYRIGHT",
+      "notices/fiat-crypto-0.2.9_LICENSE-APACHE",
+      "notices/fiat-crypto-0.2.9_LICENSE-BSD-1",
+      "notices/fiat-crypto-0.2.9_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "fixedbitset",
+    "version": "0.5.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/fixedbitset-0.5.7_LICENSE-APACHE",
+      "notices/fixedbitset-0.5.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "foldhash",
+    "version": "0.1.5",
+    "license": "Zlib",
+    "files": [
+      "notices/foldhash-0.1.5_LICENSE"
+    ]
+  },
+  {
+    "package": "futures",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-0.3.32_LICENSE-APACHE",
+      "notices/futures-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-channel",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-channel-0.3.32_LICENSE-APACHE",
+      "notices/futures-channel-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-core",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-core-0.3.32_LICENSE-APACHE",
+      "notices/futures-core-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-executor",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-executor-0.3.32_LICENSE-APACHE",
+      "notices/futures-executor-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-io",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-io-0.3.32_LICENSE-APACHE",
+      "notices/futures-io-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-macro",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-macro-0.3.32_LICENSE-APACHE",
+      "notices/futures-macro-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-sink",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-sink-0.3.32_LICENSE-APACHE",
+      "notices/futures-sink-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-task",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-task-0.3.32_LICENSE-APACHE",
+      "notices/futures-task-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "futures-util",
+    "version": "0.3.32",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/futures-util-0.3.32_LICENSE-APACHE",
+      "notices/futures-util-0.3.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "generic-array",
+    "version": "0.14.7",
+    "license": "MIT",
+    "files": [
+      "notices/generic-array-0.14.7_LICENSE"
+    ]
+  },
+  {
+    "package": "getrandom",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/getrandom-0.2.17_LICENSE-APACHE",
+      "notices/getrandom-0.2.17_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "getrandom",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/getrandom-0.3.4_LICENSE-APACHE",
+      "notices/getrandom-0.3.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "getrandom",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/getrandom-0.4.3_LICENSE-APACHE",
+      "notices/getrandom-0.4.3_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "hashbrown",
+    "version": "0.15.5",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/hashbrown-0.15.5_LICENSE-APACHE",
+      "notices/hashbrown-0.15.5_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "hashbrown",
+    "version": "0.17.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/hashbrown-0.17.1_LICENSE-APACHE",
+      "notices/hashbrown-0.17.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "heck",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/heck-0.5.0_LICENSE-APACHE",
+      "notices/heck-0.5.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "hex",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/hex-0.4.3_LICENSE-APACHE",
+      "notices/hex-0.4.3_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "indexmap",
+    "version": "2.14.0",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/indexmap-2.14.0_LICENSE-APACHE",
+      "notices/indexmap-2.14.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "inout",
+    "version": "0.1.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/inout-0.1.4_LICENSE-APACHE",
+      "notices/inout-0.1.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "is_terminal_polyfill",
+    "version": "1.70.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/is_terminal_polyfill-1.70.2_LICENSE-APACHE",
+      "notices/is_terminal_polyfill-1.70.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "itertools",
+    "version": "0.14.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/itertools-0.14.0_LICENSE-APACHE",
+      "notices/itertools-0.14.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "itoa",
+    "version": "1.0.18",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/itoa-1.0.18_LICENSE-APACHE",
+      "notices/itoa-1.0.18_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "jiff",
+    "version": "0.2.32",
+    "license": "Unlicense OR MIT",
+    "files": [
+      "notices/jiff-0.2.32_COPYING",
+      "notices/jiff-0.2.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "jiff-static",
+    "version": "0.2.32",
+    "license": "Unlicense OR MIT",
+    "files": [
+      "notices/jiff-static-0.2.32_COPYING",
+      "notices/jiff-static-0.2.32_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "libc",
+    "version": "0.2.186",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/libc-0.2.186_LICENSE-APACHE",
+      "notices/libc-0.2.186_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "log",
+    "version": "0.4.33",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/log-0.4.33_LICENSE-APACHE",
+      "notices/log-0.4.33_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "memchr",
+    "version": "2.8.3",
+    "license": "Unlicense OR MIT",
+    "files": [
+      "notices/memchr-2.8.3_COPYING",
+      "notices/memchr-2.8.3_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "mio",
+    "version": "1.2.1",
+    "license": "MIT",
+    "files": [
+      "notices/mio-1.2.1_LICENSE"
+    ]
+  },
+  {
+    "package": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/once_cell-1.21.4_LICENSE-APACHE",
+      "notices/once_cell-1.21.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "once_cell_polyfill",
+    "version": "1.70.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/once_cell_polyfill-1.70.2_LICENSE-APACHE",
+      "notices/once_cell_polyfill-1.70.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "opaque-debug",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/opaque-debug-0.3.1_LICENSE-APACHE",
+      "notices/opaque-debug-0.3.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pem",
+    "version": "3.0.6",
+    "license": "MIT",
+    "files": [
+      "notices/pem-3.0.6_LICENSE.md"
+    ]
+  },
+  {
+    "package": "pest",
+    "version": "2.8.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/pest-2.8.7_LICENSE-APACHE",
+      "notices/pest-2.8.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pest_derive",
+    "version": "2.8.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/pest_derive-2.8.7_LICENSE-APACHE",
+      "notices/pest_derive-2.8.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pest_generator",
+    "version": "2.8.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/pest_generator-2.8.7_LICENSE-APACHE",
+      "notices/pest_generator-2.8.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pest_meta",
+    "version": "2.8.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/pest_meta-2.8.7_LICENSE-APACHE",
+      "notices/pest_meta-2.8.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "petgraph",
+    "version": "0.8.3",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/petgraph-0.8.3_LICENSE-APACHE",
+      "notices/petgraph-0.8.3_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "pin-project-lite",
+    "version": "0.2.17",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/pin-project-lite-0.2.17_LICENSE-APACHE",
+      "notices/pin-project-lite-0.2.17_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "poly1305",
+    "version": "0.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/poly1305-0.8.0_LICENSE-APACHE",
+      "notices/poly1305-0.8.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "portable-atomic",
+    "version": "1.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/portable-atomic-1.13.1_LICENSE-APACHE",
+      "notices/portable-atomic-1.13.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "portable-atomic-util",
+    "version": "0.2.7",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/portable-atomic-util-0.2.7_LICENSE-APACHE",
+      "notices/portable-atomic-util-0.2.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "ppv-lite86",
+    "version": "0.2.21",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/ppv-lite86-0.2.21_LICENSE-APACHE",
+      "notices/ppv-lite86-0.2.21_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "proc-macro2",
+    "version": "1.0.106",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/proc-macro2-1.0.106_LICENSE-APACHE",
+      "notices/proc-macro2-1.0.106_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "proteus",
+    "version": "0.3.0",
+    "license": "see upstream notice",
+    "files": [
+      "notices/proteus-0.3.0_Proteus.txt",
+      "notices/proteus-0.3.0_LICENSE"
+    ]
+  },
+  {
+    "package": "quote",
+    "version": "1.0.46",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/quote-1.0.46_LICENSE-APACHE",
+      "notices/quote-1.0.46_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "r-efi",
+    "version": "5.3.0",
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "files": []
+  },
+  {
+    "package": "r-efi",
+    "version": "6.0.0",
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "files": []
+  },
+  {
+    "package": "rand",
+    "version": "0.9.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand-0.9.4_COPYRIGHT",
+      "notices/rand-0.9.4_LICENSE-APACHE",
+      "notices/rand-0.9.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rand",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand-0.10.2_COPYRIGHT",
+      "notices/rand-0.10.2_LICENSE-APACHE",
+      "notices/rand-0.10.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rand_chacha",
+    "version": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand_chacha-0.9.0_COPYRIGHT",
+      "notices/rand_chacha-0.9.0_LICENSE-APACHE",
+      "notices/rand_chacha-0.9.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rand_core",
+    "version": "0.6.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand_core-0.6.4_COPYRIGHT",
+      "notices/rand_core-0.6.4_LICENSE-APACHE",
+      "notices/rand_core-0.6.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rand_core",
+    "version": "0.9.5",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand_core-0.9.5_COPYRIGHT",
+      "notices/rand_core-0.9.5_LICENSE-APACHE",
+      "notices/rand_core-0.9.5_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rand_core",
+    "version": "0.10.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rand_core-0.10.1_COPYRIGHT",
+      "notices/rand_core-0.10.1_LICENSE-APACHE",
+      "notices/rand_core-0.10.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "regex",
+    "version": "1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/regex-1.13.0_LICENSE-APACHE",
+      "notices/regex-1.13.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "regex-automata",
+    "version": "0.4.15",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/regex-automata-0.4.15_LICENSE-APACHE",
+      "notices/regex-automata-0.4.15_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "regex-syntax",
+    "version": "0.8.11",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/regex-syntax-0.8.11_LICENSE-APACHE",
+      "notices/regex-syntax-0.8.11_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "rustc_version",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/rustc_version-0.4.1_LICENSE-APACHE",
+      "notices/rustc_version-0.4.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "salsa20",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/salsa20-0.10.2_LICENSE-APACHE",
+      "notices/salsa20-0.10.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "semver",
+    "version": "1.0.28",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/semver-1.0.28_LICENSE-APACHE",
+      "notices/semver-1.0.28_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/serde-1.0.228_LICENSE-APACHE",
+      "notices/serde-1.0.228_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_core",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/serde_core-1.0.228_LICENSE-APACHE",
+      "notices/serde_core-1.0.228_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "serde_derive",
+    "version": "1.0.228",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/serde_derive-1.0.228_LICENSE-APACHE",
+      "notices/serde_derive-1.0.228_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "sha2",
+    "version": "0.10.9",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/sha2-0.10.9_LICENSE-APACHE",
+      "notices/sha2-0.10.9_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "sha256",
+    "version": "1.6.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/sha256-1.6.0_LICENSE-APACHE",
+      "notices/sha256-1.6.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "slab",
+    "version": "0.4.12",
+    "license": "MIT",
+    "files": [
+      "notices/slab-0.4.12_LICENSE"
+    ]
+  },
+  {
+    "package": "socket2",
+    "version": "0.5.10",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/socket2-0.5.10_LICENSE-APACHE",
+      "notices/socket2-0.5.10_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "socket2",
+    "version": "0.6.4",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/socket2-0.6.4_LICENSE-APACHE",
+      "notices/socket2-0.6.4_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "strsim",
+    "version": "0.11.1",
+    "license": "MIT",
+    "files": [
+      "notices/strsim-0.11.1_LICENSE"
+    ]
+  },
+  {
+    "package": "subtle",
+    "version": "2.6.1",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/subtle-2.6.1_LICENSE"
+    ]
+  },
+  {
+    "package": "supertunnel",
+    "version": "0.1.0",
+    "license": "see upstream notice",
+    "files": [
+      "notices/supertunnel-0.1.0_LICENSE.txt"
+    ]
+  },
+  {
+    "package": "syn",
+    "version": "2.0.118",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/syn-2.0.118_LICENSE-APACHE",
+      "notices/syn-2.0.118_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "test_bin",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/test_bin-0.5.0_LICENSE-APACHE",
+      "notices/test_bin-0.5.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "test_each_file",
+    "version": "0.3.7",
+    "license": "MIT",
+    "files": []
+  },
+  {
+    "package": "thiserror",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/thiserror-1.0.69_LICENSE-APACHE",
+      "notices/thiserror-1.0.69_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thiserror",
+    "version": "2.0.18",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/thiserror-2.0.18_LICENSE-APACHE",
+      "notices/thiserror-2.0.18_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thiserror-impl",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/thiserror-impl-1.0.69_LICENSE-APACHE",
+      "notices/thiserror-impl-1.0.69_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "thiserror-impl",
+    "version": "2.0.18",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/thiserror-impl-2.0.18_LICENSE-APACHE",
+      "notices/thiserror-impl-2.0.18_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "tokio",
+    "version": "1.53.3",
+    "license": "MIT",
+    "files": [
+      "notices/tokio-1.53.3_LICENSE"
+    ]
+  },
+  {
+    "package": "tokio-macros",
+    "version": "2.7.0",
+    "license": "MIT",
+    "files": [
+      "notices/tokio-macros-2.7.0_LICENSE"
+    ]
+  },
+  {
+    "package": "tokio-stream",
+    "version": "0.1.18",
+    "license": "MIT",
+    "files": [
+      "notices/tokio-stream-0.1.18_LICENSE"
+    ]
+  },
+  {
+    "package": "tokio-test",
+    "version": "0.4.5",
+    "license": "MIT",
+    "files": [
+      "notices/tokio-test-0.4.5_LICENSE"
+    ]
+  },
+  {
+    "package": "tokio-util",
+    "version": "0.7.18",
+    "license": "MIT",
+    "files": [
+      "notices/tokio-util-0.7.18_LICENSE"
+    ]
+  },
+  {
+    "package": "typenum",
+    "version": "1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/typenum-1.20.1_LICENSE",
+      "notices/typenum-1.20.1_LICENSE-APACHE",
+      "notices/typenum-1.20.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "ucd-trie",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/ucd-trie-0.1.7_LICENSE-APACHE",
+      "notices/ucd-trie-0.1.7_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "unicode-ident",
+    "version": "1.0.24",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "files": [
+      "notices/unicode-ident-1.0.24_LICENSE-APACHE",
+      "notices/unicode-ident-1.0.24_LICENSE-MIT",
+      "notices/unicode-ident-1.0.24_LICENSE-UNICODE"
+    ]
+  },
+  {
+    "package": "universal-hash",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/universal-hash-0.5.1_LICENSE-APACHE",
+      "notices/universal-hash-0.5.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "utf8parse",
+    "version": "0.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/utf8parse-0.2.2_LICENSE-APACHE",
+      "notices/utf8parse-0.2.2_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "version_check",
+    "version": "0.9.5",
+    "license": "MIT/Apache-2.0",
+    "files": [
+      "notices/version_check-0.9.5_LICENSE-APACHE",
+      "notices/version_check-0.9.5_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "wasi",
+    "version": "0.11.1+wasi-snapshot-preview1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "files": [
+      "notices/wasi-0.11.1+wasi-snapshot-preview1_LICENSE-APACHE",
+      "notices/wasi-0.11.1+wasi-snapshot-preview1_LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "notices/wasi-0.11.1+wasi-snapshot-preview1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "wasip2",
+    "version": "1.0.4+wasi-0.2.12",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "files": [
+      "notices/wasip2-1.0.4+wasi-0.2.12_LICENSE-APACHE",
+      "notices/wasip2-1.0.4+wasi-0.2.12_LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "notices/wasip2-1.0.4+wasi-0.2.12_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "which",
+    "version": "8.0.4",
+    "license": "MIT",
+    "files": [
+      "notices/which-8.0.4_LICENSE.txt"
+    ]
+  },
+  {
+    "package": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows-link-0.2.1_license-apache-2.0",
+      "notices/windows-link-0.2.1_license-mit"
+    ]
+  },
+  {
+    "package": "windows-sys",
+    "version": "0.52.0",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows-sys-0.52.0_license-apache-2.0",
+      "notices/windows-sys-0.52.0_license-mit"
+    ]
+  },
+  {
+    "package": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows-sys-0.61.2_license-apache-2.0",
+      "notices/windows-sys-0.61.2_license-mit"
+    ]
+  },
+  {
+    "package": "windows-targets",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows-targets-0.52.6_license-apache-2.0",
+      "notices/windows-targets-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_aarch64_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_aarch64_gnullvm-0.52.6_license-apache-2.0",
+      "notices/windows_aarch64_gnullvm-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_aarch64_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_aarch64_msvc-0.52.6_license-apache-2.0",
+      "notices/windows_aarch64_msvc-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_i686_gnu",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_i686_gnu-0.52.6_license-apache-2.0",
+      "notices/windows_i686_gnu-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_i686_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_i686_gnullvm-0.52.6_license-apache-2.0",
+      "notices/windows_i686_gnullvm-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_i686_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_i686_msvc-0.52.6_license-apache-2.0",
+      "notices/windows_i686_msvc-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_x86_64_gnu",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_x86_64_gnu-0.52.6_license-apache-2.0",
+      "notices/windows_x86_64_gnu-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_x86_64_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_x86_64_gnullvm-0.52.6_license-apache-2.0",
+      "notices/windows_x86_64_gnullvm-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "windows_x86_64_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "files": [
+      "notices/windows_x86_64_msvc-0.52.6_license-apache-2.0",
+      "notices/windows_x86_64_msvc-0.52.6_license-mit"
+    ]
+  },
+  {
+    "package": "wit-bindgen",
+    "version": "0.57.1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "files": [
+      "notices/wit-bindgen-0.57.1_LICENSE-APACHE",
+      "notices/wit-bindgen-0.57.1_LICENSE-Apache-2.0_WITH_LLVM-exception",
+      "notices/wit-bindgen-0.57.1_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "x25519-dalek",
+    "version": "2.0.1",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/x25519-dalek-2.0.1_LICENSE"
+    ]
+  },
+  {
+    "package": "xxhash-rust",
+    "version": "0.8.16",
+    "license": "BSL-1.0",
+    "files": [
+      "notices/xxhash-rust-0.8.16_LICENSE"
+    ]
+  },
+  {
+    "package": "zerocopy",
+    "version": "0.8.54",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "files": [
+      "notices/zerocopy-0.8.54_LICENSE-APACHE",
+      "notices/zerocopy-0.8.54_LICENSE-BSD",
+      "notices/zerocopy-0.8.54_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zerocopy-derive",
+    "version": "0.8.54",
+    "license": "BSD-2-Clause OR Apache-2.0 OR MIT",
+    "files": [
+      "notices/zerocopy-derive-0.8.54_LICENSE-APACHE",
+      "notices/zerocopy-derive-0.8.54_LICENSE-BSD",
+      "notices/zerocopy-derive-0.8.54_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zeroize",
+    "version": "1.9.0",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/zeroize-1.9.0_LICENSE-APACHE",
+      "notices/zeroize-1.9.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "zeroize_derive",
+    "version": "1.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "files": [
+      "notices/zeroize_derive-1.5.0_LICENSE-APACHE",
+      "notices/zeroize_derive-1.5.0_LICENSE-MIT"
+    ]
+  },
+  {
+    "package": "annotated-doc",
+    "version": "0.0.7",
+    "license": "MIT",
+    "files": [
+      "notices/annotated-doc-0.0.7_LICENSE"
+    ]
+  },
+  {
+    "package": "annotated-types",
+    "version": "0.8.0",
+    "license": "MIT",
+    "files": [
+      "notices/annotated-types-0.8.0_LICENSE"
+    ]
+  },
+  {
+    "package": "anyio",
+    "version": "4.16.0",
+    "license": "MIT",
+    "files": [
+      "notices/anyio-4.16.0_LICENSE"
+    ]
+  },
+  {
+    "package": "cffi",
+    "version": "2.1.1",
+    "license": "MIT-0",
+    "files": [
+      "notices/cffi-2.1.1_LICENSE"
+    ]
+  },
+  {
+    "package": "click",
+    "version": "8.5.1",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/click-8.5.1_LICENSE.txt"
+    ]
+  },
+  {
+    "package": "cryptography",
+    "version": "50.0.2",
+    "license": "Apache-2.0 OR BSD-3-Clause",
+    "files": [
+      "notices/cryptography-50.0.2_LICENSE",
+      "notices/cryptography-50.0.2_LICENSE.APACHE",
+      "notices/cryptography-50.0.2_LICENSE.BSD"
+    ]
+  },
+  {
+    "package": "fastapi",
+    "version": "0.165.0",
+    "license": "MIT",
+    "files": [
+      "notices/fastapi-0.165.0_LICENSE"
+    ]
+  },
+  {
+    "package": "h11",
+    "version": "0.16.0",
+    "license": "MIT",
+    "files": [
+      "notices/h11-0.16.0_LICENSE.txt"
+    ]
+  },
+  {
+    "package": "idna",
+    "version": "3.20",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/idna-3.20_LICENSE.md"
+    ]
+  },
+  {
+    "package": "opentelemetry-api",
+    "version": "1.45.2",
+    "license": "Apache-2.0",
+    "files": [
+      "notices/opentelemetry-api-1.45.2_LICENSE"
+    ]
+  },
+  {
+    "package": "pycparser",
+    "version": "3.12",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/pycparser-3.12_LICENSE"
+    ]
+  },
+  {
+    "package": "pycryptodomex",
+    "version": "3.24.2",
+    "license": "BSD, Public Domain",
+    "files": [
+      "notices/pycryptodomex-3.24.2_LICENSE.rst"
+    ]
+  },
+  {
+    "package": "pydantic",
+    "version": "2.14.4",
+    "license": "MIT",
+    "files": [
+      "notices/pydantic-2.14.4_LICENSE"
+    ]
+  },
+  {
+    "package": "pydantic-core",
+    "version": "2.50.5",
+    "license": "MIT",
+    "files": [
+      "notices/pydantic-core-2.50.5_LICENSE"
+    ]
+  },
+  {
+    "package": "pyzipper",
+    "version": "0.4.0",
+    "license": "MIT",
+    "files": [
+      "notices/pyzipper-0.4.0_LICENSE",
+      "notices/pyzipper-0.4.0_LICENSE.python"
+    ]
+  },
+  {
+    "package": "starlette",
+    "version": "1.10.0",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/starlette-1.10.0_LICENSE.md"
+    ]
+  },
+  {
+    "package": "typing-extensions",
+    "version": "4.16.0",
+    "license": "PSF-2.0",
+    "files": [
+      "notices/typing-extensions-4.16.0_LICENSE"
+    ]
+  },
+  {
+    "package": "typing-inspection",
+    "version": "0.4.5",
+    "license": "MIT",
+    "files": [
+      "notices/typing-inspection-0.4.5_LICENSE"
+    ]
+  },
+  {
+    "package": "uvicorn",
+    "version": "0.54.0",
+    "license": "BSD-3-Clause",
+    "files": [
+      "notices/uvicorn-0.54.0_LICENSE.md"
+    ]
+  },
+  {
+    "package": "pyinstaller",
+    "version": "6.22.3",
+    "license": "GPLv2-or-later with a special exception which allows to use PyInstaller to build and distribute non-free programs (including commercial ones)",
+    "files": [
+      "notices/pyinstaller-6.22.3_COPYING.txt"
+    ]
+  },
+  {
+    "package": "pyinstaller-hooks-contrib",
+    "version": "2026.10",
+    "license": "see upstream notice",
+    "files": [
+      "notices/pyinstaller-hooks-contrib-2026.10_LICENSE"
+    ]
+  }
+]

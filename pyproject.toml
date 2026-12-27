@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools==84.2.1", "wheel==0.48.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "proteus-relay-service"
+version = "0.1.0"
+requires-python = ">=3.12,<3.15"
+description = "Authenticated desktop TCP proxy using the UPGen and Proteus research transport"
+dynamic = ["dependencies"]
+
+[project.scripts]
+proteus-relay = "relay.cli:main"
+
+[project.gui-scripts]
+proteus-relay-desktop = "relay.desktop:main"
+
+[tool.setuptools]
+packages = ["relay"]
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.in"]}
+[tool.setuptools.package-data]
+relay = ["dashboard.html", "dashboard.js", "dashboard.css"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["vendor", "build", "packages", "licenses"]
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

@@ -1,0 +1,16 @@
+services:
+  relay:
+    build:
+      context: ..
+      dockerfile: deployment/Dockerfile
+    network_mode: host
+    user: "${RELAY_UID:?set owner UID}:${RELAY_GID:?set owner GID}"
+    volumes:
+      - "${RELAY_STATE:?set absolute initialized state path}:/state"
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    pids_limit: 64
+    restart: unless-stopped

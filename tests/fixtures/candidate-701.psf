@@ -1,0 +1,65 @@
+@SEGMENT.FORMATS
+DEFINE greeting_server
+{ NAME:	greeting ; TYPE:	[ u8 ; 8 ] };
+DEFINE greeting_client
+{ NAME:	greeting ; TYPE:	[ u8 ; 8 ] };
+DEFINE handshake1
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	nonce ; TYPE:	[ u8 ; 12 ] },
+{ NAME:	extra ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	header_mac ; TYPE:	[ u8 ; 16 ] },
+{ NAME:	ephemeral_key ; TYPE:	[ u8 ; 115 ] };
+DEFINE handshake2
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	nonce ; TYPE:	[ u8 ; 12 ] },
+{ NAME:	extra ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	header_mac ; TYPE:	[ u8 ; 16 ] },
+{ NAME:	ephemeral_key ; TYPE:	[ u8 ; 115 ] };
+DEFINE data
+{ NAME:	length ; TYPE:	u16 },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length ; TYPE:	u16 },
+{ NAME:	header_mac ; TYPE:	[ u8 ; 16 ] },
+{ NAME:	payload ; TYPE:	[ u8 ; length.size_of ] },
+{ NAME:	padding ; TYPE:	[ u8 ; padding_length.size_of ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+@SEGMENT.SEMANTICS
+{ FORMAT:	greeting_server ; FIELD:	greeting ; SEMANTIC:	FIXED_STRING ("mcq-list") } ;
+{ FORMAT:	greeting_client ; FIELD:	greeting ; SEMANTIC:	FIXED_STRING ("mcq-list") } ;
+{ FORMAT:	handshake1 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x0A) } ;
+{ FORMAT:	handshake1 ; FIELD:	nonce ; SEMANTIC:	RANDOM (12) } ;
+{ FORMAT:	handshake1 ; FIELD:	extra ; SEMANTIC:	RANDOM (1) } ;
+{ FORMAT:	handshake1 ; FIELD:	header_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake1 ; FIELD:	ephemeral_key ; SEMANTIC:	PUBKEY (PEM) } ;
+{ FORMAT:	handshake2 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x0A) } ;
+{ FORMAT:	handshake2 ; FIELD:	nonce ; SEMANTIC:	RANDOM (12) } ;
+{ FORMAT:	handshake2 ; FIELD:	extra ; SEMANTIC:	RANDOM (1) } ;
+{ FORMAT:	handshake2 ; FIELD:	header_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake2 ; FIELD:	ephemeral_key ; SEMANTIC:	PUBKEY (PEM) } ;
+{ FORMAT:	data ; FIELD:	length ; SEMANTIC:	LENGTH } ;
+{ FORMAT:	data ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x0B) } ;
+{ FORMAT:	data ; FIELD:	padding_length ; SEMANTIC:	PADDING_LENGTH } ;
+{ FORMAT:	data ; FIELD:	header_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	data ; FIELD:	payload ; SEMANTIC:	PAYLOAD } ;
+{ FORMAT:	data ; FIELD:	padding ; SEMANTIC:	PADDING } ;
+{ FORMAT:	data ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+@SEGMENT.SEQUENCE
+{ ROLE:	SERVER ; PHASE:	HANDSHAKE ; FORMAT:	greeting_server } ;
+{ ROLE:	CLIENT ; PHASE:	HANDSHAKE ; FORMAT:	greeting_client } ;
+{ ROLE:	CLIENT ; PHASE:	HANDSHAKE ; FORMAT:	handshake1 } ;
+{ ROLE:	SERVER ; PHASE:	HANDSHAKE ; FORMAT:	handshake2 } ;
+{ ROLE:	CLIENT ; PHASE:	DATA ; FORMAT:	data } ;
+{ ROLE:	SERVER ; PHASE:	DATA ; FORMAT:	data } ;
+@SEGMENT.CRYPTO
+PASSWORD = "12439e66-55fa-4c72-919b-9a5e8898479c" ;
+CIPHER = AES256GCM ;
+ENCRYPT handshake1 FROM handshake1
+{ PTEXT : extra ; CTEXT : extra ; MAC : NULL } ;
+ENCRYPT handshake2 FROM handshake2
+{ PTEXT : extra ; CTEXT : extra ; MAC : NULL } ;
+ENCRYPT data FROM data
+{ PTEXT : padding_length ; CTEXT : padding_length ; MAC : NULL },
+{ PTEXT : payload ; CTEXT : payload ; MAC : NULL },
+{ PTEXT : padding ; CTEXT : padding ; MAC : NULL } ;
+@SEGMENT.OPTIONS
+SEPARATE_LENGTH_FIELD = true ;

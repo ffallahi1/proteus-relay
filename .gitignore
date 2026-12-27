@@ -1,0 +1,47 @@
+# Credentials and private state. Never commit these.
+*.upclient
+*.key
+*.pem
+*.sqlite3*
+/relay-state/
+/*-state/
+/*-backup/
+/relay-demo/
+/staff.txt
+/*.psf
+.env
+.env.*
+
+# Built programs. They belong to a GitHub release, not to the source tree.
+/bin/
+/packages/
+/build/
+/dist/
+*.egg-info/
+
+# Python environments and caches
+.venv/
+.testenv/
+venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Logs, captures and local test output
+*.log
+nohup.out
+*.pcap
+*.pcapng
+/test-results/
+
+# Rust build directory of the included upstream project
+/vendor/proteus/target/
+
+# Editors and operating systems
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini

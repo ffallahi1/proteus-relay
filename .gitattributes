@@ -1,0 +1,20 @@
+# Text files are stored and checked out with LF on every system. The shell scripts, the patches and
+# the pinned specifications stop working if an editor or Git changes their line endings.
+* text=auto eol=lf
+
+# Exact bytes: third-party code and licence texts, build patches, dependency locks and test
+# specifications. Checksums and patches depend on them, so Git never converts these files.
+vendor/** -text
+licenses/** -text
+protocol/** -text
+tests/fixtures/** -text
+*.lock -text
+
+*.png binary
+*.gif binary
+*.svg text eol=lf
+
+# GitHub's language statistics: leave out third-party code and documents.
+vendor/** linguist-vendored
+licenses/** linguist-vendored
+docs/** linguist-documentation

@@ -1,0 +1,9 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Relay administration</title><link rel="stylesheet" href="/dashboard.css"><script defer src="/dashboard.js"></script></head>
+<body><main><header><h1>Relay administration</h1><button id="refresh">Refresh</button></header>
+<p id="status" role="status"></p><section><h2>Users and devices</h2><div class="forms">
+<form id="user"><label>User name<input name="name" required maxlength="80"></label><button>Add user</button></form>
+<form id="device"><label>User<select name="user_id" required></select></label><label>Device name<input name="label" required maxlength="80"></label>
+<label>Valid for (days)<input name="days" value="30" type="number" min="1" max="90" required></label><button>Issue profile</button></form></div>
+<p id="notice" role="status"></p><div id="devices"></div></section><section><h2>Protocol specifications</h2><div id="specs"></div></section>
+<section><h2>Recent administration</h2><div id="audit"></div></section></main></body></html>

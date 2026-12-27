@@ -1,0 +1,8 @@
+**
+!requirements.lock
+!packages/
+!packages/*.whl
+!bin/
+!bin/proteus
+!deployment/
+!deployment/Dockerfile

@@ -1,0 +1,32 @@
+[Unit]
+Description=Authenticated Proteus research relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=proteus-relay
+Group=proteus-relay
+StateDirectory=proteus-relay
+StateDirectoryMode=0700
+WorkingDirectory=/opt/proteus-relay
+ExecStart=/opt/proteus-relay/run --state /var/lib/proteus-relay/state serve --listen 127.0.0.1
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=12
+UMask=0077
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=384M
+TasksMax=64
+LimitNOFILE=1024
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,105 @@
+@SEGMENT.FORMATS
+DEFINE handshake1
+{ NAME:	version ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	reserved ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	ephemeral_key ; TYPE:	[ u8 ; 32 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+DEFINE handshake2
+{ NAME:	version ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	reserved ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	ephemeral_key ; TYPE:	[ u8 ; 32 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] },
+{ NAME:	payload_fake ; TYPE:	[ u8 ; 624 ] };
+DEFINE handshake_subprotocol_client_0
+{ NAME:	length_576 ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length_fake ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	payload_fake ; TYPE:	[ u8 ; 560 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+DEFINE handshake_subprotocol_server_0
+{ NAME:	length_992 ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length_fake ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	payload_fake ; TYPE:	[ u8 ; 976 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+DEFINE handshake_subprotocol_client_1
+{ NAME:	length_144 ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length_fake ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	payload_fake ; TYPE:	[ u8 ; 128 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+DEFINE handshake_subprotocol_server_1
+{ NAME:	length_912 ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length_fake ; TYPE:	[ u8 ; 2 ] },
+{ NAME:	payload_fake ; TYPE:	[ u8 ; 896 ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+DEFINE data
+{ NAME:	length ; TYPE:	u16 },
+{ NAME:	type ; TYPE:	[ u8 ; 1 ] },
+{ NAME:	padding_length ; TYPE:	u16 },
+{ NAME:	payload ; TYPE:	[ u8 ; length.size_of ] },
+{ NAME:	padding ; TYPE:	[ u8 ; padding_length.size_of ] },
+{ NAME:	msg_mac ; TYPE:	[ u8 ; 16 ] };
+@SEGMENT.SEMANTICS
+{ FORMAT:	handshake1 ; FIELD:	version ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake1 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake1 ; FIELD:	reserved ; SEMANTIC:	FIXED_BYTES (0x00) } ;
+{ FORMAT:	handshake1 ; FIELD:	ephemeral_key ; SEMANTIC:	PUBKEY (RAW) } ;
+{ FORMAT:	handshake1 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake2 ; FIELD:	version ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake2 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake2 ; FIELD:	reserved ; SEMANTIC:	FIXED_BYTES (0x00) } ;
+{ FORMAT:	handshake2 ; FIELD:	ephemeral_key ; SEMANTIC:	PUBKEY (RAW) } ;
+{ FORMAT:	handshake2 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake2 ; FIELD:	payload_fake ; SEMANTIC:	RANDOM (624) } ;
+{ FORMAT:	handshake_subprotocol_client_0 ; FIELD:	length_576 ; SEMANTIC:	FIXED_BYTES (0x0240) } ;
+{ FORMAT:	handshake_subprotocol_client_0 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake_subprotocol_client_0 ; FIELD:	padding_length_fake ; SEMANTIC:	RANDOM (2) } ;
+{ FORMAT:	handshake_subprotocol_client_0 ; FIELD:	payload_fake ; SEMANTIC:	RANDOM (560) } ;
+{ FORMAT:	handshake_subprotocol_client_0 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake_subprotocol_server_0 ; FIELD:	length_992 ; SEMANTIC:	FIXED_BYTES (0x03e0) } ;
+{ FORMAT:	handshake_subprotocol_server_0 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake_subprotocol_server_0 ; FIELD:	padding_length_fake ; SEMANTIC:	RANDOM (2) } ;
+{ FORMAT:	handshake_subprotocol_server_0 ; FIELD:	payload_fake ; SEMANTIC:	RANDOM (976) } ;
+{ FORMAT:	handshake_subprotocol_server_0 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake_subprotocol_client_1 ; FIELD:	length_144 ; SEMANTIC:	FIXED_BYTES (0x0090) } ;
+{ FORMAT:	handshake_subprotocol_client_1 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake_subprotocol_client_1 ; FIELD:	padding_length_fake ; SEMANTIC:	RANDOM (2) } ;
+{ FORMAT:	handshake_subprotocol_client_1 ; FIELD:	payload_fake ; SEMANTIC:	RANDOM (128) } ;
+{ FORMAT:	handshake_subprotocol_client_1 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	handshake_subprotocol_server_1 ; FIELD:	length_912 ; SEMANTIC:	FIXED_BYTES (0x0390) } ;
+{ FORMAT:	handshake_subprotocol_server_1 ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x01) } ;
+{ FORMAT:	handshake_subprotocol_server_1 ; FIELD:	padding_length_fake ; SEMANTIC:	RANDOM (2) } ;
+{ FORMAT:	handshake_subprotocol_server_1 ; FIELD:	payload_fake ; SEMANTIC:	RANDOM (896) } ;
+{ FORMAT:	handshake_subprotocol_server_1 ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+{ FORMAT:	data ; FIELD:	length ; SEMANTIC:	LENGTH } ;
+{ FORMAT:	data ; FIELD:	type ; SEMANTIC:	FIXED_BYTES (0x02) } ;
+{ FORMAT:	data ; FIELD:	padding_length ; SEMANTIC:	PADDING_LENGTH } ;
+{ FORMAT:	data ; FIELD:	payload ; SEMANTIC:	PAYLOAD } ;
+{ FORMAT:	data ; FIELD:	padding ; SEMANTIC:	PADDING } ;
+{ FORMAT:	data ; FIELD:	msg_mac ; SEMANTIC:	RANDOM (16) } ;
+@SEGMENT.SEQUENCE
+{ ROLE:	CLIENT ; PHASE:	HANDSHAKE ; FORMAT:	handshake1 } ;
+{ ROLE:	SERVER ; PHASE:	HANDSHAKE ; FORMAT:	handshake2 } ;
+{ ROLE:	CLIENT ; PHASE:	HANDSHAKE ; FORMAT:	handshake_subprotocol_client_0 } ;
+{ ROLE:	SERVER ; PHASE:	HANDSHAKE ; FORMAT:	handshake_subprotocol_server_0 } ;
+{ ROLE:	CLIENT ; PHASE:	HANDSHAKE ; FORMAT:	handshake_subprotocol_client_1 } ;
+{ ROLE:	SERVER ; PHASE:	HANDSHAKE ; FORMAT:	handshake_subprotocol_server_1 } ;
+{ ROLE:	CLIENT ; PHASE:	DATA ; FORMAT:	data } ;
+{ ROLE:	SERVER ; PHASE:	DATA ; FORMAT:	data } ;
+@SEGMENT.CRYPTO
+PASSWORD = "842303f5-ac43-49d5-aa91-7ba3351c2935" ;
+CIPHER = AES128GCM ;
+ENCRYPT handshake1 FROM handshake1
+{ PTEXT : reserved ; CTEXT : reserved ; MAC : NULL } ;
+ENCRYPT handshake2 FROM handshake2
+{ PTEXT : reserved ; CTEXT : reserved ; MAC : NULL } ;
+ENCRYPT data FROM data
+{ PTEXT : padding_length ; CTEXT : padding_length ; MAC : NULL },
+{ PTEXT : payload ; CTEXT : payload ; MAC : NULL },
+{ PTEXT : padding ; CTEXT : padding ; MAC : NULL } ;
+@SEGMENT.OPTIONS
+SEPARATE_LENGTH_FIELD = true ;
