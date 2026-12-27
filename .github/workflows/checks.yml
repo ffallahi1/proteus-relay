@@ -1,0 +1,90 @@
+# Checks on Linux only. Nothing here tests Windows, Docker, the desktop programs, the service
+# under systemd or the specification generator. Nothing is published or deployed.
+name: Checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  RUST_VERSION: "1.97" # as in vendor/proteus/rust-toolchain.toml
+
+jobs:
+  relay:
+    name: Relay on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install Rust
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal
+      - name: Install the pinned Python packages
+        run: python -m pip install --require-hashes -r dev.lock
+      - name: Build the transport
+        run: python scripts/build_transport.py
+      - name: Check the test specifications
+        run: |
+          for spec in tests/fixtures/*.psf; do
+            bin/proteus --log-level error check "$spec" --num-bytes 65536
+            echo "$spec accepted"
+          done
+      - name: Run the tests
+        run: python -m unittest discover -s tests
+      - name: Check format and style
+        run: |
+          ruff format --check relay scripts tests
+          ruff check relay scripts tests
+      - name: Search the project's own files for secrets
+        run: python scripts/check_secrets.py
+      - name: Build the Python package
+        run: python -m build --wheel --outdir packages
+
+  transport:
+    name: Transport on Linux
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Rust
+        run: rustup toolchain install "$RUST_VERSION" --profile minimal --component rustfmt
+      - name: Apply the project's changes to a copy of Proteus
+        run: |
+          cp -r vendor/proteus "$RUNNER_TEMP/proteus"
+          cd "$RUNNER_TEMP/proteus"
+          git init -q
+          for patch in dispatch dependencies bounded-read; do
+            git apply --whitespace=error "$GITHUB_WORKSPACE/protocol/$patch.patch"
+          done
+          cp "$GITHUB_WORKSPACE/protocol/fixed.rs" src/cli/fixed.rs
+      - name: Check the format of the adapter
+        working-directory: ${{ runner.temp }}/proteus
+        run: rustfmt --edition 2024 --check src/cli/fixed.rs
+      - name: Run the Rust tests
+        working-directory: ${{ runner.temp }}/proteus
+        run: cargo test --locked
+
+  documents:
+    name: Links in the documents
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 .github/scripts/check_docs.py
