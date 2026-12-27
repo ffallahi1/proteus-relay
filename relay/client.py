@@ -40,6 +40,11 @@ class Client:
             self.transport = await self.child.start(
                 "client", path, "127.0.0.1:0", endpoint(self.p["endpoint"], self.p["port"])
             )
+            # The transport has read the specification once it is ready and never opens it again.
+            # Delete the decrypted copy now: stop() does not run when the process is killed, the
+            # user signs out of Windows or a graphical session ends (F-23).
+            with contextlib.suppress(OSError):
+                path.unlink()
             await self.probe()
             self.server = await asyncio.start_server(self.handle, "127.0.0.1", port)
             self.state = "Connected"

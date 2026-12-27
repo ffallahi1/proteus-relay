@@ -1,4 +1,4 @@
-# Proteus Relay 0.1.2
+# Proteus Relay 0.1.3
 
 **Functional research prototype — not independently validated for production use.**
 
@@ -29,7 +29,7 @@ The demo grants access only to its controlled local endpoint. For a persistent i
 
 ## What has been verified
 
-The unmodified upstream runtimes transferred random bytes over real TCP sockets with three separate generated specifications. The integrated service carried HTTP, HTTPS and concurrent streams. Tests exercised remote DNS, half-close, credential expiry, active revocation, destination checks, restart, management permissions, backup and restore. The release includes a Linux desktop executable, Linux transport binary, server wheel, source, tests and build scripts. Version 0.1.1 corrected six defects, three of them severe; version 0.1.2 adds ten more corrections found in an independent verification and documents one open limitation (F-16). See the [changelog](docs/CHANGELOG.md). A separate archive holds the portable Windows client. See the [release verification](docs/RELEASE_STATUS.md), [test evidence](evidence/) and [performance measurements](docs/PERFORMANCE.md).
+The unmodified upstream runtimes transferred random bytes over real TCP sockets with three separate generated specifications. The integrated service carried HTTP, HTTPS and concurrent streams. Tests exercised remote DNS, half-close, credential expiry, active revocation, destination checks, restart, management permissions, backup and restore. The release includes a Linux desktop executable, Linux transport binary, server wheel, source, tests and build scripts. Version 0.1.1 corrected six defects, three of them severe; version 0.1.2 corrected ten more, found when 0.1.1 was verified again; version 0.1.3 corrects two mistakes introduced by 0.1.2, removes the decrypted specification from the disk right after Connect and takes back wrong statements in the documents. One defect remains open (F-16). See the [changelog](docs/CHANGELOG.md). A separate archive holds the portable Windows client, which was tested on Windows 11. See the [release verification](docs/RELEASE_STATUS.md), [test evidence](evidence/) and [performance measurements](docs/PERFORMANCE.md).
 
 ## Operator and developer guides
 

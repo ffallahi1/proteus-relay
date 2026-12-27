@@ -32,6 +32,8 @@ curl --cacert relay-state/server.pem --user observer https://127.0.0.1:9443/api/
 
 For a separate authorized host, choose its reachable numeric address in `init --endpoint` and bind the data plane to its intended interface using `serve --listen ADDRESS`. The first argument is advertised in profiles and the second controls the network listener. Add the node's other public addresses and any operator infrastructure to `--deny-net`. Management stays on loopback. Access it through a trusted administrative SSH tunnel. Only the chosen data port should be reachable by intended clients. Use the origin ACLs and egress firewall independently of application policy. No public deployment was performed for this release.
 
+A server started by hand ends when its terminal or SSH session closes. Start it with `nohup` to keep it running, or use the system service below.
+
 ## Optional system service
 
 Place the read-only application tree in `/opt/proteus-relay`. Create an unprivileged system account named `proteus-relay`, install the runtime there and prepare `/var/lib/proteus-relay` with owner `proteus-relay` and mode 0700. The `umask 077` shown earlier is for the private state directory; it must not be in effect when you install into the shared `/opt/proteus-relay`, or the virtual environment becomes unreadable by the service account and the service cannot start. Install `/opt/proteus-relay` under a umask such as 022, or afterwards run `chmod -R a+rX /opt/proteus-relay`. Run the preceding initialization, stage, activate and issuance commands as the `proteus-relay` user with `--state /var/lib/proteus-relay/state`. Copy `deployment/proteus-relay.service` into the system unit directory. Then run:
@@ -42,7 +44,7 @@ sudo systemctl enable --now proteus-relay.service
 systemctl status proteus-relay.service
 ```
 
-The supplied unit binds loopback. An operator can override the data listener at deployment time. The supervisor exits if the sidecar exits. systemd applies restart, privilege, memory and file-system limits. For 0.1.2 a server installed this way was exercised on Ubuntu 24.04 under systemd: enable, start, stop, restart, process and transport crash recovery, reboot persistence, a clean SIGTERM, the memory limit and IPv6 egress. The default `MemoryMax=384M` is a sample; a sustained unauthenticated data flood can still reach it (known issue F-16), so limit simultaneous connections per source in front of a public listener.
+The supplied unit binds loopback. An operator can override the data listener at deployment time. The supervisor exits if the sidecar exits. systemd applies restart, privilege, memory and file-system limits. For 0.1.2 a server installed this way was exercised on Ubuntu 24.04 under systemd: enable, start, stop, restart, process and transport crash recovery, reboot persistence, a clean SIGTERM, the memory limit and IPv6 egress. The default `MemoryMax=384M` is a sample; a sustained unauthenticated data flood can still reach it (known issue F-16), and systemd then restarts the service. No tested protection against that exists, so keep a public listener reachable only from the networks that need it. Against connection floods, limit simultaneous connections per source in the firewall.
 
 ## Optional Compose configuration
 

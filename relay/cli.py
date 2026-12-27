@@ -17,6 +17,13 @@ from .sidecar import Sidecar, endpoint, validate
 from .store import Store, audit, initialize, write_private
 
 
+def hangup():
+    # SIGHUP reaches the program when its terminal or SSH session closes. `nohup` starts a program
+    # with SIGHUP ignored so that it outlives the terminal; 0.1.2 overrode that (F-22).
+    sig = getattr(signal, "SIGHUP", None)
+    return () if sig is None or signal.getsignal(sig) is signal.SIG_IGN else (sig,)
+
+
 async def serve(store, listen, admin, lab_ports, deny):
     import uvicorn
 
@@ -33,10 +40,9 @@ async def serve(store, listen, admin, lab_ports, deny):
     loop = asyncio.get_running_loop()
     # SIGHUP reaches the service when the controlling terminal or SSH session closes; without it
     # the running specification was left in the state directory (baseline F-13), like F-07's SIGTERM.
-    for sig in (signal.SIGTERM, signal.SIGINT, getattr(signal, "SIGHUP", None)):
-        if sig is not None:
-            with contextlib.suppress(NotImplementedError):
-                loop.add_signal_handler(sig, stopping.set)
+    for sig in (signal.SIGTERM, signal.SIGINT, *hangup()):
+        with contextlib.suppress(NotImplementedError):
+            loop.add_signal_handler(sig, stopping.set)
     try:
         with tempfile.TemporaryDirectory(dir=store.root) as temp:
             psf = Path(temp) / "live.psf"
@@ -134,10 +140,9 @@ async def client_cli(profile, port, allow_local):
     # disk (baseline F-15). Make them end the wait so the finally runs stop().
     stopping = asyncio.Event()
     loop = asyncio.get_running_loop()
-    for sig in (signal.SIGTERM, getattr(signal, "SIGHUP", None)):
-        if sig is not None:
-            with contextlib.suppress(NotImplementedError):
-                loop.add_signal_handler(sig, stopping.set)
+    for sig in (signal.SIGTERM, *hangup()):
+        with contextlib.suppress(NotImplementedError):
+            loop.add_signal_handler(sig, stopping.set)
     try:
         print(f"SOCKS5 127.0.0.1:{bound}", flush=True)
         if not allow_local:

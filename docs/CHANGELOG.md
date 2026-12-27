@@ -1,8 +1,36 @@
 # Changelog
 
+## 0.1.3 (25 December 2026)
+
+A small correction release for 0.1.2. It corrects two mistakes that 0.1.2 introduced, completes its correction F-15 and takes back statements in its documents that were wrong. The wire version, database schema, profile format and configuration are unchanged; clients and servers from 0.1.0 to 0.1.3 work together.
+
+| ID | Severity | Corrected | Where |
+|---|---|---|---|
+| F-22 | Medium | **Introduced by 0.1.2.** A server or client started with `nohup` ended when its terminal closed; in 0.1.1 it kept running. 0.1.2 handled SIGHUP even when the program had been started with that signal ignored, which is what `nohup` does. The signal now stays ignored in that case. Without `nohup`, closing the terminal still ends the program and removes the temporary specification (F-13, F-15). | `relay/cli.py`, `relay/desktop.py` |
+| F-23 | Low | The client kept the decrypted specification in the user's temporary folder for the whole session. It stayed there when the program ended without its normal cleanup: at a sign-out of Windows (found with a simulated sign-out), at the end of a Linux graphical session, or when the process was killed. F-15 in 0.1.2 covered only the signals SIGTERM and SIGHUP. The file is now deleted as soon as the transport has read it, a moment after Connect. | `relay/client.py` |
+| F-24 | Medium | Wrong statements in the 0.1.2 documents. They said that a limit on simultaneous connections per source protects against F-16, and that a test had shown it. The limit was tested only against the connection floods of F-01. They also called the verification independent; it was done by the party that made the corrections. Several statements about Windows were outdated. | Documents |
+| F-25 | Low | **Introduced by 0.1.2.** Its new tests imported modules that exist only on Linux, so the test step of the Windows build could not start. Tests that need POSIX signals are now skipped on Windows. | `tests/test_regressions.py` |
+
+The Windows package of 0.1.2 was run on Windows itself for the first time: Windows 11 Home x64 (26H2, build 26300), with a standard user account, 125 % display scaling, Defender and Smart App Control switched on. All 37 checks passed; the [release status](RELEASE_STATUS.md) lists what they covered. The same run confirmed F-10, F-12 and F-17 on Windows with the 0.1.1 client and their correction with 0.1.2.
+
+`tests/test_regressions.py` adds tests for F-22 and F-23; both fail on 0.1.2.
+
+### Known issues
+
+* **F-16: memory use by peers that have not been admitted.** There is still no upper limit on what the transport accepts before a peer is admitted. A sender with enough bandwidth can drive the transport's memory to the service's limit; systemd then restarts it within seconds. A correct fix needs a bound inside the transport that does not break large legitimate uploads. **No tested protection exists.** Fewer connections per source reduce the exposure at most. Keep a public listener reachable only from the networks that need it.
+* **A sustained flood of connections can still fill the 64 slots.** Service returns within about 10 seconds of the last idle connection, or about 40 seconds if the peers hold the specification. A limit on simultaneous connections per source in a firewall protected the service in the laboratory; a limit on the connection rate alone did not.
+* **Finished sessions can stay open for up to 30 seconds** (side effect of the F-10 correction in 0.1.2). While the end of a transfer is still being delivered, the connection stays open and is no longer counted in the limit of eight sessions per user. Normal clients close at once. In a test, one authorised device that neither read nor closed kept 30 finished connections open for 30 seconds; with 0.1.1 they ended after about one second. The limit of 120 new sessions per device and minute still applies.
+* **F-10, remaining limit.** A finished transfer has 30 seconds to deliver its last part. A receiver that is too slow for that still loses it, without an error. In the laboratory, with socket buffers of 256 KiB, a half-closed download of 5 MiB arrived complete at 25 KiB/s and faster; at 18 KiB/s the last 263 KB were missing and at 12 KiB/s the last 912 KB.
+* **F-05, specifications without encryption.** The checker accepts a hand-made specification that has no crypto section. UPGen does not produce these. The inner TLS session still protects the content; an observer sees only that TLS is in use and the fixed name `relay.internal`.
+* **Windows.** The program is not signed, so Windows may warn about it or block it, above all when the ZIP was downloaded with a browser; this was not tested. Through the application window a transfer reached 1.1 MiB/s on the test computer, because the window drives the network in 20 ms steps; the same client without the window reached about 24 MiB/s. On displays with scaling above 100 % the text looks slightly soft.
+
+### Upgrading
+
+Replace the application, or install the server in a new directory, back up the state directory and start 0.1.3 with the same state directory. Saved profiles stay where they are. The server needs the update if you start it with `nohup`. All clients benefit from F-23.
+
 ## 0.1.2 (25 December 2026)
 
-A correction release after an independent verification of 0.1.1 in an isolated laboratory, including a full deployment on Ubuntu 24.04 under systemd. The wire version, database schema, profile format and configuration are unchanged; 0.1.0, 0.1.1 and 0.1.2 clients and servers work together, and existing profiles and state directories keep working. The verification confirmed the 0.1.1 corrections and found the items below. Ten are corrected here; one (F-16) is documented as an open limitation.
+A correction release after a second verification of 0.1.1 in an isolated laboratory, including a full deployment on Ubuntu 24.04 under systemd. *(0.1.3 corrected this entry: the sentences on protection against F-16 and the word "independent" were wrong.)* The wire version, database schema, profile format and configuration are unchanged; 0.1.0, 0.1.1 and 0.1.2 clients and servers work together, and existing profiles and state directories keep working. The verification confirmed the 0.1.1 corrections and found the items below. Ten are corrected here, among them the wrong or outdated statements in the documents of 0.1.1 (F-21); one (F-16) is documented as an open limitation.
 
 | ID | Severity | Corrected | Where |
 |---|---|---|---|
@@ -21,14 +49,14 @@ A correction release after an independent verification of 0.1.1 in an isolated l
 
 ### Known issues
 
-* **F-16: memory use by peers that have not been admitted.** F-09 made memory follow the bytes received rather than an announced length, but there is still no upper limit before a peer is admitted. A sender with enough bandwidth (about 200 Mbit/s or more in the laboratory) can drive the transport's memory to the service's limit; systemd then restarts it within seconds. A correct fix needs a bound inside the transport that does not break large legitimate uploads, which is left to a later release. **Until then, limit the number of simultaneous connections per source in a firewall in front of a public listener.** In the laboratory a limit on simultaneous connections per source protected the service from this and from the F-01 flood; a limit on the connection *rate* did not, because a peer that holds the specification keeps each connection for up to 40 seconds.
-* **A sustained flood can still fill the 64 slots.** Service returns within about 10 seconds of the last idle connection, or about 40 seconds if the peers hold the specification. The same per-source connection limit is the mitigation.
+* **F-16: memory use by peers that have not been admitted.** F-09 made memory follow the bytes received rather than an announced length, but there is still no upper limit before a peer is admitted. A sender with enough bandwidth can drive the transport's memory to the service's limit; systemd then restarts it within seconds. A correct fix needs a bound inside the transport that does not break large legitimate uploads, which is left to a later release. No tested protection exists.
+* **A sustained flood can still fill the 64 slots.** Service returns within about 10 seconds of the last idle connection, or about 40 seconds if the peers hold the specification. In the laboratory a limit on simultaneous connections per source in a firewall protected the service; a limit on the connection *rate* did not, because a peer that holds the specification keeps each connection for up to 40 seconds.
 * **F-05, specifications without encryption.** The checker accepts a hand-made specification that has no crypto section. UPGen does not produce these. The inner TLS session still protects the content; an observer sees only that TLS is in use and the fixed name `relay.internal`.
-* The Windows package has been run under Wine and not on Windows itself.
+* The Windows package had been run under Wine and not on Windows itself when 0.1.2 was released.
 
 ### Upgrading
 
-Server: install 0.1.2 in a new directory, back up the state directory, then start 0.1.2 with the same state directory. The server benefits most, from F-10, F-13 and F-16's guidance. Clients: replace the application. Saved profiles stay where they are.
+Server: install 0.1.2 in a new directory, back up the state directory, then start 0.1.2 with the same state directory. The server benefits most, from F-10 and F-13. Clients: replace the application. Saved profiles stay where they are.
 
 ## 0.1.1 (25 December 2026)
 

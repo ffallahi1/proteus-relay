@@ -1,6 +1,6 @@
 # Portable Windows x64 build provenance
 
-This guide records how the 0.1.0 Windows package was made. The launcher source, `scripts/windows_portable.py` and `protocol/asn1-reader.patch` that it names are not in this archive. For 0.1.1, three Python modules and the documents were replaced in that package.
+This guide records how the 0.1.0 Windows package was made. The launcher source, `scripts/windows_portable.py` and `protocol/asn1-reader.patch` that it names are not in this archive. Later versions are that package with the documents and changed first-party Python modules replaced: three modules in 0.1.1 and five in 0.1.2 and 0.1.3 (`__init__`, `client`, `desktop`, `network`, `sidecar`). The launcher, the Python runtime, the libraries and `proteus.exe` are the 0.1.0 files.
 
 The Windows evaluation ZIP contains a GUI-subsystem launcher, the same first-party desktop Python modules as the Linux client, a bundled Python/Tk runtime, Windows wheels, and the fixed-peer Rust executable with its LLVM unwind DLL. Users can extract it and open ProteusRelay.exe. It requires a valid profile from a compatible server. No Python installation or terminal is needed for normal connections.
 
@@ -35,4 +35,4 @@ python scripts/windows_portable.py /path/to/verified-cpython.tar.gz build/win-wh
     "$MINGW/bin/x86_64-w64-mingw32-clang" proteus-relay-windows-x64-0.1.0.zip
 ```
 
-The package check verifies ZIP integrity, AMD64 PE headers, TLS and Tk components, input hashes and critical file presence. It does not execute Windows code. The Windows native validation scenario is in [release status](RELEASE_STATUS.md). A separate native PyInstaller build recipe is in [client installation](CLIENT_INSTALLATION.md).
+The package check verifies ZIP integrity, AMD64 PE headers, TLS and Tk components, input hashes and critical file presence. It does not execute Windows code. What was tested on Windows itself is in the [release status](RELEASE_STATUS.md). A separate native PyInstaller build recipe is in [client installation](CLIENT_INSTALLATION.md).

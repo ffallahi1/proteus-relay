@@ -2,7 +2,7 @@
 
 | Observer or store | Information available |
 |---|---|
-| Local desktop | Selected server, temporary PSF, local SOCKS credentials and in-memory traffic counters. Persistent copies of profiles are encrypted. Windows ACLs are unverified. |
+| Local desktop | Selected server, temporary PSF (deleted once the transport has read it), local SOCKS credentials and in-memory traffic counters. Persistent copies of profiles are encrypted. On Windows 11 only the user, administrators and the system had access to the profile folder and the temporary file (checked with 0.1.2). |
 | Network between client and server | Both endpoint IPs, TCP ports, timing, volume and connection lifetime. |
 | Relay operator | Source addresses at the network layer, device identities during admission, requested destination and resolved IP during forwarding, traffic timing and byte counts. Plain HTTP is readable at egress. |
 | Server resolver and destination | Looked-up names reach the configured resolver. The destination sees connections from the server and the application data its endpoint ordinarily receives. |

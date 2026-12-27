@@ -1,18 +1,17 @@
-"""Tests for the defects corrected in 0.1.1.
+"""Tests for the defects corrected in 0.1.1, 0.1.2 and 0.1.3.
 
-Each fails against 0.1.0 except the one on established sessions, which guards the new limit.
+Each fails against the release before its correction, except the one on established sessions, which
+guards the limit introduced with F-01.
 """
 
 import asyncio
 import contextlib
 import hashlib
 import os
-import pty
 import signal
 import socket
 import struct
 import sys
-import termios
 import time
 import unittest
 from pathlib import Path
@@ -24,6 +23,9 @@ from test_service import ROOT, encode_host, free_port
 from relay.network import close
 from relay.profile import provision
 from relay.store import write_private
+
+# Windows has neither these signals nor a pseudo-terminal; there, terminate() ends a process at once.
+posix = unittest.skipIf(os.name == "nt", "needs POSIX signals")
 
 
 class Regressions(unittest.IsolatedAsyncioTestCase):
@@ -107,6 +109,7 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
         # The admission limit holds and the keepalive still succeeds.
         await self.client.probe()
 
+    @posix
     async def test_f07_sigterm_removes_the_live_specification(self):
         self.assertEqual(len(list(self.root.rglob("live.psf"))), 1)
         self.proc.send_signal(signal.SIGTERM)
@@ -192,6 +195,7 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
         with contextlib.suppress(Exception):
             w.transport.abort()
 
+    @posix
     async def test_f13_sighup_removes_the_live_specification(self):
         self.assertEqual(len(list(self.root.rglob("live.psf"))), 1)
         self.proc.send_signal(signal.SIGHUP)
@@ -209,8 +213,12 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
         revoke = await self.api.delete(f"/api/devices/{big}", headers=headers)
         self.assertEqual(revoke.status_code, 404)
 
-    async def test_f15_client_sigterm_removes_the_decrypted_specification(self):
-        # The command-line client must clean up its decrypted specification on SIGTERM (baseline F-15).
+    async def start_cli(self):
+        # The command-line client on a pseudo-terminal, because it asks for the unlock code there.
+        import fcntl
+        import pty
+        import termios
+
         uid = self.store.add_user("CLI user")
         _, bundle, code = provision(self.store, self.digest, uid, "cli", 1)
         profile = Path(self.tmp.name) / "cli.upclient"
@@ -219,11 +227,10 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
         tmpdir.mkdir()
         main_module = ["-m", "relay.cli", "client", str(profile), "--port", str(free_port())]
         leader, follower = pty.openpty()
+        self.addCleanup(os.close, leader)
         attrs = termios.tcgetattr(follower)
         attrs[3] &= ~termios.ECHO
         termios.tcsetattr(follower, termios.TCSANOW, attrs)
-        import fcntl
-
         proc = await asyncio.create_subprocess_exec(
             sys.executable,
             *main_module,
@@ -235,29 +242,63 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
             preexec_fn=lambda: fcntl.ioctl(0, termios.TIOCSCTTY, 0),
             env=os.environ | {"TMPDIR": str(tmpdir)},
         )
+        self.addAsyncCleanup(self.end, proc)
         os.close(follower)
         os.set_blocking(leader, False)
-        try:
-            async with asyncio.timeout(20):
-                prompt = b""
-                while b"unlock code" not in prompt:
-                    try:
-                        prompt += os.read(leader, 256)
-                    except BlockingIOError:
-                        await asyncio.sleep(0.05)
-                os.write(leader, code.encode() + b"\n")
-                line = await proc.stdout.readline()
-            self.assertTrue(line.startswith(b"SOCKS5"), line)
-            self.assertEqual(len(list(tmpdir.rglob("active.psf"))), 1)
-            proc.send_signal(signal.SIGTERM)
-            async with asyncio.timeout(15):
-                await proc.wait()
-            self.assertEqual(list(tmpdir.rglob("active.psf")), [])
-        finally:
-            os.close(leader)
-            if proc.returncode is None:
-                proc.kill()
-                await proc.wait()
+        async with asyncio.timeout(20):
+            prompt = b""
+            while b"unlock code" not in prompt:
+                try:
+                    prompt += os.read(leader, 256)
+                except BlockingIOError:
+                    await asyncio.sleep(0.05)
+            os.write(leader, code.encode() + b"\n")
+            line = await proc.stdout.readline()
+        self.assertTrue(line.startswith(b"SOCKS5"), line)
+        self.assertEqual(len(list(tmpdir.iterdir())), 1)
+        return proc, tmpdir
+
+    async def end(self, proc):
+        if proc.returncode is None:
+            proc.kill()
+            await proc.wait()
+
+    @posix
+    async def test_f15_client_sigterm_removes_the_decrypted_specification(self):
+        # The command-line client must clean up its temporary folder on SIGTERM (baseline F-15).
+        proc, tmpdir = await self.start_cli()
+        proc.send_signal(signal.SIGTERM)
+        async with asyncio.timeout(15):
+            await proc.wait()
+        self.assertEqual(list(tmpdir.iterdir()), [])
+
+    @posix
+    async def test_f22_nohup_keeps_server_and_client_running(self):
+        # nohup starts a program with SIGHUP ignored. 0.1.2 installed its handler all the same, so
+        # server and client ended with the terminal.
+        self.addCleanup(signal.signal, signal.SIGHUP, signal.signal(signal.SIGHUP, signal.SIG_IGN))
+        await self.stop_service()
+        await self.start_service()
+        proc, tmpdir = await self.start_cli()
+        self.proc.send_signal(signal.SIGHUP)
+        proc.send_signal(signal.SIGHUP)
+        await asyncio.sleep(2)
+        self.assertEqual((self.proc.returncode, proc.returncode), (None, None))
+        await self.client.probe()
+        proc.send_signal(signal.SIGTERM)
+        async with asyncio.timeout(15):
+            await proc.wait()
+        self.assertEqual(list(tmpdir.iterdir()), [])
+
+    async def test_f23_connected_client_keeps_no_decrypted_specification(self):
+        # Nothing can be left behind by a killed process or a sign-out if nothing is there.
+        self.assertEqual(self.client.state, "Connected")
+        self.assertEqual(list(Path(self.client.tmp.name).iterdir()), [])
+        r, w, code = await self.socks("localhost", self.origins["echo"])
+        self.assertEqual(code, 0)
+        w.write(b"still works")
+        self.assertEqual(await r.readexactly(11), b"still works")
+        await close(w)
 
 
 if __name__ == "__main__":

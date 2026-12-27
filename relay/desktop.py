@@ -271,9 +271,9 @@ def main():
     window = Window(root)
     # A logout or shutdown sends SIGTERM (and SIGHUP). Route it through the normal close path so the
     # session is torn down and the decrypted specification is removed (baseline F-15); tick() then
-    # disconnects and destroys the window.
+    # disconnects and destroys the window. A SIGHUP that `nohup` made ignored stays ignored (F-22).
     for sig in (signal.SIGTERM, getattr(signal, "SIGHUP", None)):
-        if sig is not None:
+        if sig is not None and signal.getsignal(sig) is not signal.SIG_IGN:
             with contextlib.suppress(ValueError, OSError, AttributeError):
                 signal.signal(sig, lambda *_: root.after(0, window.exit))
     root.mainloop()

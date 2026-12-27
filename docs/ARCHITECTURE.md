@@ -21,11 +21,11 @@ At the desktop, each SOCKS CONNECT opens a TLS 1.3 session over its own fixed-pe
 | State or event | Behavior visible to the user |
 |---|---|
 | Initial setup | Import an encrypted profile, enter the separate unlock code and select its server. |
-| Connect | Validate size and format, run the official PSF checker, start the child on an OS-selected loopback port, verify the TLS peer and send an authenticated probe. |
+| Connect | Validate size and format, run the official PSF checker, start the child on an OS-selected loopback port, delete the decrypted PSF once the child is ready, verify the TLS peer and send an authenticated probe. |
 | Connected | Expose the application listener only after the probe succeeds. Show the port, local credentials and byte counters. |
 | Refused or incompatible | An unsupported profile version fails import/unlock. A mismatched running PSF fails transport or the digest check. A certificate mismatch fails TLS. Expired or revoked devices receive an access error. |
 | Lost connection | Each open stream closes or returns an error. A new stream creates a fresh transport. The desktop probes every 20 seconds while connected. A failed probe moves the UI to an error and shuts down the local listener. |
-| Disconnect | Close the listener, cancel active stream tasks, stop the sidecar and remove the temporary PSF. The user can reconnect manually. |
+| Disconnect | Close the listener, cancel active stream tasks, stop the sidecar and remove the temporary folder. The user can reconnect manually. |
 | Remove profile | Delete the saved encrypted copy. An administrator separately controls server-side revocation. |
 | Updated server/client | Version 1 peers require an exact wire-version match. Operators distribute new encrypted profiles for changed endpoints, trust anchors or PSFs. |
 

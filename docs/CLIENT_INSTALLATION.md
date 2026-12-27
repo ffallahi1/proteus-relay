@@ -16,7 +16,11 @@ The proxy supports TCP CONNECT, including target names and IPv4/IPv6 literals. U
 
 ## Windows 11 x64
 
-The same Tk client and Rust adapter have a native Windows build recipe. There is no Windows binary in this delivery. On a Windows development workstation, install Python 3.12 x64 with Tk, Git, Rustup with MSVC build tools and the C++ workload. From the source directory use the following PowerShell commands. The native Windows build, keyboard navigation, file ACLs, disconnect behavior and upgrade still require verification.
+The portable package `proteus-relay-windows-x64-VERSION.zip` is delivered separately from the source archive. Extract the whole ZIP to a folder you control and open `ProteusRelay.exe`. Nothing is installed and administrator rights are not needed. The program is not signed, so Windows may warn about it or block it, above all after a download with a browser. Compare the checksum with the one from your administrator before you allow it. Profiles, connection and removal work as described above.
+
+### Building it on Windows
+
+The same Tk client and Rust adapter have a native Windows build recipe, which has not been run. On a Windows development workstation, install Python 3.12 x64 with Tk, Git, Rustup with MSVC build tools and the C++ workload. From the source directory use the following PowerShell commands.
 
 ```powershell
 py -3.12 -m venv .venv
@@ -27,7 +31,7 @@ py -3.12 -m venv .venv
 .\packages\ProteusRelay.exe
 ```
 
-The GUI stores encrypted profiles under the operating system's local app-data directory on Windows and under `$XDG_DATA_HOME/ProteusRelay/profiles` on Linux (default `~/.local/share`). The unlock code is prompted each time. The protocol engine needs a temporary plaintext PSF while connected. Normal shutdown removes it. Sudden power loss or a hard kill can leave temporary data on disk.
+The GUI stores encrypted profiles under the operating system's local app-data directory on Windows and under `$XDG_DATA_HOME/ProteusRelay/profiles` on Linux (default `~/.local/share`). The unlock code is prompted each time. While connecting, the application writes the decrypted specification to a private temporary folder for the protocol engine and deletes it as soon as the engine has read it. A power loss or a kill in that moment can leave it on disk; a kill later leaves only an empty folder.
 
 ## Uninstall
 
