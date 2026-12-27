@@ -1,0 +1,22 @@
+name: Documentation
+description: Something in the documents is wrong, missing or hard to understand
+labels: [documentation]
+body:
+  - type: input
+    id: place
+    attributes:
+      label: Page and heading
+      placeholder: docs/LINUX.md, "Dashboard"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: Better text
+      description: If you have one. Small corrections can also go directly into a pull request.

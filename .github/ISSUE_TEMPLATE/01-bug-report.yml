@@ -1,0 +1,76 @@
+name: Bug report
+description: Something does not work as the documents say
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Is it a security problem? Do not report it here.** Use the **Security** tab of this repository and choose **Report a vulnerability**.
+
+        Please look into the known limitations in `SECURITY.md` and into `docs/TROUBLESHOOTING.md` first.
+        Remove passwords, unlock codes, tokens, profile files, private keys, names and addresses before you send anything.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: "`./run --version`, or the text at the top right of the desktop window"
+      placeholder: 0.1.3
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Part
+      options:
+        - Server
+        - Linux client, desktop window
+        - Linux client, command line
+        - Windows client
+        - Dashboard or API
+        - Installation or build
+        - Specification generator
+        - I do not know
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: Ubuntu 24.04, x86-64
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: Exact commands or clicks, from the start
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: The complete message, as text if possible
+      render: text
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: This is not a security problem.
+          required: true
+        - label: I have removed passwords, codes, tokens, names and addresses.
+          required: true
+        - label: I tested only computers and networks that I own or may test.
+          required: true

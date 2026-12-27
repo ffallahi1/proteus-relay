@@ -1,0 +1,31 @@
+name: Feature request
+description: An idea for a new or changed function
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a research prototype. Correct behavior, tests and documents come first at the moment, so an idea can stay open for a long time.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What do you want to do, and what stops you today?
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Idea
+    validations:
+      required: true
+  - type: textarea
+    id: effects
+    attributes:
+      label: Effects
+      description: Does it change the messages between client and server, the database, the profile file or the rules for destinations? Old and new versions have to work together.
+  - type: textarea
+    id: others
+    attributes:
+      label: Other ways
+      description: What have you tried or thought of instead?

@@ -1,0 +1,74 @@
+# Security policy
+
+## State of the project
+
+Proteus Relay is a **research prototype**. It is partially verified and not made for production. Nobody outside the project has audited it. Do not rely on it if your safety depends on privacy or on getting around censorship.
+
+**The source code on GitHub is public. The server must not be.** Everybody may read the code, and that is harmless. Running a server on a public address is something else: strangers can then send data to it, and F-16 below is unresolved. Run the server on one computer, in an isolated lab or on a private network that you control.
+
+## Known limitations
+
+State: v0.1.3, 27 December 2026.
+
+### F-16: memory use by senders without access (open)
+
+Severity: medium. The transport sets no upper limit for the memory that senders can occupy before the server has admitted them. They need no credentials. The service can reach its memory limit. systemd then restarts it, and all connections end.
+
+**No tested protection exists.** Do not make the data port public, and allow it only for computers that need it. Fewer connections per source reduce the exposure at most. A correction needs a limit inside the transport that does not break large uploads. It has not been built.
+
+### Other limitations
+
+| Limitation | What you can do |
+|---|---|
+| **Connection flood** (F-01, remaining part; the original finding was rated high). A sustained flood of new connections can occupy all 64 connection slots. Service returns within 10 to 40 seconds after the flood ends. | In the laboratory, a firewall limit for simultaneous connections per source protected the service. A limit for the connection rate alone did not. |
+| **End of slow transfers** (F-10, remaining part; the original finding was rated medium). A receiver that needs more than 30 seconds for the last part of a finished transfer loses it, without an error. In a test, 5 MiB arrived complete at 25 KiB/s and faster, but not at 18 KiB/s. | Compare checksums of important files. |
+| **Finished sessions** (I-10) can stay open for up to 30 seconds and are then not counted in the limit of eight sessions per user. | – |
+| **Specifications without encryption** (F-05, low). The checker accepts one if somebody writes it by hand. UPGen does not produce these. TLS inside still protects the content. | Use only specifications that you generated with UPGen. |
+| **Error 500** (I-01). The management API answers with error 500 instead of 422 to a few invalid inputs. Only the administrator can send them, and nothing is stored. | – |
+| **Windows package not reproducible** (F-04). The source code of its small starter program and one build patch are not in this repository. | [Origin of the parts](docs/DEVELOPMENT.md#the-windows-package) |
+| **No signatures.** The Windows program and the archives are not signed. | Compare the [checksums](docs/INSTALLATION.md#verify-the-download). |
+
+### Notices about dependencies
+
+**`filelock` 4.2.1, only in the specification generator.** About 30 vulnerabilities in this package were published after the release. Version 4.3.0 corrects them. PyTorch needs the package, and `scripts/generate.py` installs it. Most of the notices describe attacks by another user account of the same computer. Server and clients do not contain it. Until a new version of this project uses the corrected package, generate specifications only on a computer or in a virtual machine that nobody else uses.
+
+**`curve25519-dalek` 4.1.3, in Proteus.** Scanners report [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) for this package. The error is in code for AVX-512 processors that only exists in builds with a nightly Rust compiler, and the notice says that X25519 is not affected. The released programs were built with stable Rust, and neither `bin/proteus` nor `proteus.exe` contains such instructions. The notice therefore does not apply to them.
+
+**OpenSSL in the desktop programs.** The Linux program `packages/ProteusRelay` contains OpenSSL 3.6.5. The [support for this series](https://openssl-library.org/roadmap) ended on 1 November 2026, so it gets no more corrections. The Windows package contains 3.5.9 from a supported series. The newer 3.5.10 corrects 13 vulnerabilities. OpenSSL rates all of them as low, and most concern functions that this program does not use, such as QUIC, DANE and CMS. The next version of this project should contain current libraries. On Linux, `./run desktop` uses the OpenSSL of the installed Python instead.
+
+**Packages in `vendor/`.** Scanners can also report old packages there. The files are unmodified copies of the original projects. The build uses the versions from `protocol/`.
+
+The Python packages of server and clients had no known vulnerabilities on 27 December 2026. The other libraries inside the two desktop programs were not checked for vulnerabilities.
+
+### Not examined
+
+* the cryptographic design and the outer protocol
+* traffic analysis, and whether the relay can be recognized or blocked
+* censorship systems and real filtering networks
+* high load over days
+* Docker, Windows versions other than one Windows 11 computer, and more in [verification](docs/VERIFICATION.md#not-verified)
+
+What the relay protects and what it does not: [security and limitations](docs/SECURITY_AND_LIMITATIONS.md).
+
+## Versions
+
+Reports should be about the newest release. Older versions have severe known defects ([changelog](CHANGELOG.md)). Do not use them.
+
+## Report a vulnerability
+
+Please report security problems **privately**:
+
+1. Open the **Security** tab of this repository.
+2. Choose **Report a vulnerability**.
+
+If the button is missing, open a normal issue that says only that you want to report a security problem. Do not describe the problem there.
+
+Useful in a report: version, platform, what an attacker can achieve, and the steps to see it in a lab. Please do not send real credentials, private keys or data of other people.
+
+**What you can expect.** This is a small project without a security team and without a bounty. Reports are read when there is time. There is no promise of a date, an answer or a correction. If a problem is confirmed, it is added to this page and to the changelog, whether or not a correction exists.
+
+Problems in UPGen or Proteus themselves belong to their authors: [UPGen](https://github.com/unblockable/upgen), [Proteus](https://github.com/unblockable/proteus).
+
+## Rules for testing
+
+Test only computers, services and networks that you own or have written permission to test. Do load tests and disruptive tests only in an isolated lab. Never test against servers of other people, even if they run this software.

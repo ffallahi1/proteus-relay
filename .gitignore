@@ -17,6 +17,8 @@
 /packages/
 /build/
 /dist/
+/*.zip
+/*.tar.gz
 *.egg-info/
 
 # Python environments and caches
