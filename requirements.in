@@ -1,4 +1,4 @@
 pyzipper==0.4.0
-cryptography==50.0.2
+cryptography==51.0.1
 fastapi==0.165.0
 uvicorn==0.54.0
