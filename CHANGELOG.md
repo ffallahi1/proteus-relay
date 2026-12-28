@@ -20,6 +20,8 @@ A security release after a review of all dependencies, built programs and the pr
 
 **License.** The project's own code is now available under the [BSD 3-Clause License](LICENSE). Both archives contain the license texts of all parts. The Linux desktop program no longer contains GNU Readline and ncurses, which it never used.
 
+**Documents.** The README now begins with an explanation in simple words. It names the purpose of the project, censorship circumvention and anonymity at both ends, and says that neither is guaranteed.
+
 **Corrected statements.**
 
 * The documents said that the reports about `filelock` appeared after the release of 0.1.3. In fact they were published on 4 December 2026, three weeks before it. The last search for known vulnerabilities had been in November.

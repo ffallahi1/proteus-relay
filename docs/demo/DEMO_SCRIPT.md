@@ -17,7 +17,7 @@ Close everything that shows passwords, mail or chats. Switch off notifications.
 
 ### 1. What it is (1 minute)
 
-Show the [README](../../README.md) with its warning.
+Show the beginning of the [README](../../README.md).
 
 > "This is a relay for single applications. Between client and server it speaks a network protocol that a generator invented: UPGen, a research project. Another research program, Proteus, speaks that protocol. My part is the service around them: access for each device, rules, administration, clients and tests. It is a prototype. One known problem is not solved, so the server must not be on the Internet."
 
@@ -116,7 +116,8 @@ curl.exe --socks5-hostname 127.0.0.1:1080 --proxy-user relay http://localhost:80
 |---|---|
 | Did you write UPGen and Proteus? | No. They are by Wails, Jansen, Johnson and Sherr. I built the relay around them. |
 | Is it a VPN? | No, single applications and TCP only. |
-| Does it get around censorship? | Not tested. The papers studied the protocols, not this relay. |
+| Does it get around censorship? | It is designed for that, but it has not been tested. The papers studied the protocols, not this relay. |
+| Does it make me anonymous? | At both ends, by design: the network sees only the server, and so does the website. The operator of the server sees both. Nobody independent has tested it. |
 | Why TLS inside, if the outer protocol encrypts? | The outer protocol is not audited and does not identify users. |
 | Why two languages? | Proteus is written in Rust. The service around it is simpler to write and test in Python. |
 | What would you do next? | A memory limit inside the transport for F-16, a signed Windows program, tests on more systems, a review by somebody else. |

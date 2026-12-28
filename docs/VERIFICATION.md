@@ -10,10 +10,10 @@ One party wrote, corrected and tested the program. That is useful, but it is **n
 
 | Where | Passed | Failed | Blocked | No verdict |
 |---|---|---|---|---|
-| Parts that changed: generator, OpenSSL in both desktop programs, check of specifications | 49 | 0 | 0 | 2 |
-| Isolated laboratory and project tests, Linux | 365 | 1 | 1 | 26 |
-| Windows package under Wine, on Linux | 55 | 0 | 0 | 9 |
-| One Windows 11 computer | see the [release notes](../../../releases/tag/v0.1.4) | | | |
+| Parts that changed: generator, OpenSSL in both desktop programs, check of specifications | 51 | 0 | 0 | 2 |
+| Isolated laboratory and project tests, Linux | 370 | 1 | 1 | 26 |
+| Windows client under Wine, on Linux | 55 | 0 | 0 | 9 |
+| Windows client on one Windows 11 computer | 46 | 0 | 0 | 6 |
 
 "No verdict" are measurements and observations.
 
@@ -34,6 +34,7 @@ The laboratory consisted of Linux network namespaces on one computer: two client
 | Database, backup, restore | 19 passed |
 | Linux desktop program | 25 passed |
 | Security tests | 20 passed |
+| What the network and the website see | 5 passed |
 | Endurance, time limits, slow networks | 14 passed |
 | Performance | 1 passed |
 | The project's own tests | 18 passed |
@@ -42,9 +43,23 @@ The laboratory consisted of Linux network namespaces on one computer: two client
 
 Not repeated for 0.1.4, because the Linux transport `bin/proteus` and the service files are the same as in 0.1.3: the tests of the transport alone, connection floods, and the service on Ubuntu 24.04 with systemd in a virtual machine. They passed with 0.1.3.
 
+#### Both ends
+
+A program on the client computer requested one page over HTTP and one over HTTPS, first directly and then through the relay. The traffic was recorded next to the client and in front of the websites.
+
+| | Directly | Through the relay |
+|---|---|---|
+| Next to the client | packets to the name server and to both websites, and the address of the HTTP page is readable | packets to the relay server only, no readable name or address of a page |
+| At the websites | address of the client | address of the relay server only |
+| Name server | asked by the client | asked by the relay server |
+
+This shows what the two ends see in one network. It is not a test of traffic analysis or of real censorship.
+
 ### Windows 11
 
-v0.1.3 passed 39 checks on one computer with Windows 11 Home x64, version 26H2, a standard user account, 125 % display scaling, Defender and Smart App Control on. The server ran on the same computer. For v0.1.4 see the [release notes](../../../releases/tag/v0.1.4).
+v0.1.4 passed 46 checks on 28 December 2026, on one computer with Windows 11 Home x64, version 26H2, a standard user account, 125 % display scaling, Defender and Smart App Control on. The server ran on the same computer. v0.1.3 had passed 39 checks there.
+
+After this test only the copyright line and documents in the package changed. All program files are the tested ones.
 
 | Area | Checked |
 |---|---|
@@ -54,6 +69,8 @@ v0.1.3 passed 39 checks on one computer with Windows 11 Home x64, version 26H2, 
 | End of a session | Disconnect, Disconnect during a paused download, device revoked, server gone, window closed, program ended by force, simulated sign-out |
 | Use | Keyboard only, restart with a saved profile, port in use, wrong port |
 | Files | Access rights of the profile folder and of the temporary specification |
+| Libraries | OpenSSL 3.5.10 from the package and no library from elsewhere, refusal of wrong and expired certificates |
+| Old version | Client of 0.1.4 with a server of 0.1.3, and the other way round |
 
 ## Not verified
 

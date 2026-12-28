@@ -6,11 +6,18 @@ No. A VPN carries the traffic of the whole computer. This relay carries TCP conn
 
 ## Does it make me anonymous?
 
-No. The operator of the server sees which device connects to which website. Somebody who watches the network sees that you communicate with the server, when, and how much.
+It is designed to hide you at both ends. Somebody who watches your side of the connection sees the relay server, but not the website. The website sees the address of the server, not yours. An [isolated test network](VERIFICATION.md#both-ends) showed exactly that.
+
+**There is no guarantee**, because nobody independent has tested it. These limits are known:
+
+* The operator of the server sees which device connects to which website.
+* Your network sees that you communicate with the server, when, and how much. Somebody who can watch both sides can compare times and amounts.
+* If the server is rented in your name, its address can lead to you.
+* The relay hides your address, not what an application tells the website, for example when you sign in.
 
 ## Does it get around censorship?
 
-That has not been tested, and the project does not claim it. UPGen and Proteus are research on this question. The results in their papers were obtained with their setup, not with this relay.
+It is designed for that: UPGen and Proteus come from research on this question. But nobody has tested this relay against real censorship, so there is no guarantee. The results in the papers were obtained with the setup of the authors, not with this relay.
 
 ## Can I run the server on a rented computer on the Internet?
 

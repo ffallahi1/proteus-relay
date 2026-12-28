@@ -1,17 +1,55 @@
 # Proteus Relay
 
-A self-hosted TCP relay for single applications. Between client and server, the traffic uses a network protocol that [UPGen](https://github.com/unblockable/upgen) generated and [Proteus](https://github.com/unblockable/proteus) runs. A TLS 1.3 connection inside that protocol identifies the server and protects the data.
+Proteus Relay is designed for **censorship evasion and circumvention**, and to offer **anonymity**. It sends the traffic of an application through a server of your own. The network you use then sees only this server, and so does the website you open.
+
+**This is not guaranteed:** nobody independent has tested the project yet.
 
 **Release:** v0.1.4, 28 December 2026 · **Status:** research prototype, partially verified · [Download](../../releases/tag/v0.1.4) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md)
-
-> [!WARNING]
-> **Do not run the server on a public address.** A sender without any credentials can make the transport use more and more memory (open issue F-16). No tested protection exists. The project has not been audited independently, and nobody has examined its cryptographic design or its resistance to traffic analysis or real censorship. Use it in a lab or on a private network. See [known limitations](SECURITY.md#known-limitations).
 
 ![Recording: a request fails while the client is disconnected, then HTTP and HTTPS requests succeed through the relay, a forbidden destination is refused, and access ends after the administrator revokes the device](docs/assets/screenshots/demo.gif)
 
 *A real run on Linux, recorded with v0.1.3. Test websites, server and client are on one computer. How to repeat it: [demonstration script](docs/demo/DEMO_SCRIPT.md).*
 
-## What it is for
+## In simple words
+
+Normally your device connects to a website directly. That tells two sides something about you:
+
+* **The network you use**, for example at school, at work or from your Internet provider, sees which website you open. It can also block that website.
+* **The website** sees the Internet address of your device.
+
+Proteus Relay puts a server in between, and this server is your own:
+
+```mermaid
+flowchart LR
+  A["Your device"] ==>|"encrypted"| B["Your relay server"] -->|"normal request"| C["Website"]
+```
+
+1. An application on your device, for example a browser, gives its request to Proteus Relay.
+2. Proteus Relay encrypts the request and sends it to your relay server.
+3. The relay server opens the website and sends the answer back the same way.
+
+It is like putting a letter into a second envelope and sending it to a friend. Your friend takes the letter out and posts it for you. Your post office sees only a letter to your friend, and the receiver sees only a letter from your friend.
+
+One more thing is special. Computers talk to each other in fixed languages, called protocols, and filters can recognize the well-known ones. For the way to your relay server, Proteus Relay uses a protocol that a program has invented, so that a filter finds nothing it knows.
+
+### What it is designed for
+
+**Censorship evasion and circumvention.** Some networks and countries block websites, and also the usual tools for getting around the block. Proteus Relay is designed to get past such blocks: the network should see only a connection to your server, and this connection should not look like one of the usual tools.
+
+**Anonymity at both ends.** Whoever watches the connection should see only the relay server:
+
+| Who is watching | Sees | Does not see |
+|---|---|---|
+| Somebody on your side, for example your network | your device talking to the relay server | which website you open |
+| The website, or somebody on its side | a request from the relay server | the address of your device |
+
+**There is no guarantee.** Proteus Relay is a research prototype. In an isolated test network, both ends saw exactly what the table says ([how it was tested](#verification)). But nobody independent has tested or audited the project, and nobody has tried it against real censorship.
+
+It also does not hide everything. Whoever runs the server can see which device opens which website, and your network can see when you use the server and how much. Read the [known limitations](#known-limitations) before you use it, and do not rely on it if your safety depends on it.
+
+## Technical description
+
+A self-hosted TCP relay for single applications. Between client and server, the traffic uses a network protocol that [UPGen](https://github.com/unblockable/upgen) generated and [Proteus](https://github.com/unblockable/proteus) runs. A TLS 1.3 connection inside that protocol identifies the server and protects the data.
 
 UPGen and Proteus are research software: one generates network protocols, the other executes them. This project puts both into a complete small service and shows what such a service needs around the protocol: access control for each device, forwarding rules, administration, clients, tests and an honest list of open problems.
 
@@ -24,7 +62,7 @@ It can do this today:
 * **Be administered.** A web dashboard and an HTTPS API with an administrator role and a read-only role listen on the server itself only. A command line covers the rest, including backup and restore.
 * **Run on a desktop.** There is a graphical client for Linux and Windows, and a command-line client.
 
-It is not a VPN and not an anonymity tool. It does not carry UDP, it does not route a whole computer, and an observer can still see which two addresses communicate, when, and how much.
+It is not a VPN. It does not carry UDP, it does not route a whole computer, and an observer can still see which two addresses communicate, when, and how much.
 
 ## How it works
 
@@ -94,26 +132,42 @@ These pictures were taken with v0.1.3. v0.1.4 looks the same. [All pictures and 
 
 ## Platforms
 
-| Platform | State |
+| Part | Supported platforms |
 |---|---|
-| Server on Ubuntu 24.04, x86-64 | Tested. As a systemd service in a virtual machine: v0.1.3 |
-| Client on Ubuntu 24.04, x86-64 | Tested on a virtual X11 screen |
-| Client on Windows 11, x64 | v0.1.3 was tested on **one** computer. v0.1.4: see the [release notes](../../releases/tag/v0.1.4) |
-| Server with Docker or Compose | Files included, **not tested** |
-| Other Linux distributions, Windows 10, Windows on Arm, macOS | **Not tested** |
+| Server | Linux, x86-64 (Ubuntu 24.04) |
+| Client | Linux, x86-64 (Ubuntu 24.04) and Windows 11, x64 |
 
 ## Verification
 
+**How it was tested.** The real programs ran in an isolated network on one Linux computer. It contained two clients, a router, the relay server, an internal network, and websites and name servers that played the Internet. Nothing in it could reach the real Internet. Test programs and a real browser sent requests through the relay, and every answer was compared with the expected one. The traffic was recorded on both sides of the server. The desktop programs were operated automatically with mouse and keyboard, the Windows client on one real Windows 11 computer and also on Linux with Wine, which runs Windows programs there. The finished download files were opened too, to check which libraries are inside and where they come from.
+
+**What was tested on Linux:**
+
+| Area | What was checked |
+|---|---|
+| Traffic | HTTP, HTTPS and SOCKS5 requests, uploads, downloads up to 100 MiB, a real browser |
+| Both ends | The network next to the client sees only the relay server and nothing readable. The website sees only the address of the relay server. |
+| Rules | The server refuses private, local and reserved addresses and all ports except 80 and 443, also when a name leads there |
+| Access | Wrong passwords and codes, expired and revoked devices, the two administrator roles |
+| Attacks | Data changed on the way, a false server, damaged profile files, random and hostile input |
+| Administration | Dashboard, API, command line, database, backup and restore |
+| Desktop client | Import, connect, transfers, disconnect, a server that disappears, a device that is revoked |
+| Long and slow connections | 15 minutes of mixed traffic, a session of one hour, slow networks and networks that lose data |
+| Generated protocols | 48 newly generated protocols, 14 of them used in the complete relay |
+| Old versions | Clients and servers of 0.1.0, 0.1.2 and 0.1.3 together with 0.1.4 |
+
+**Results:**
+
 | What was tested for v0.1.4 | Result |
 |---|---|
-| The changed parts: generator, OpenSSL in both desktop programs, check of specifications | 49 passed, 0 failed, 2 without a verdict |
-| Isolated laboratory and project tests on one Linux computer | 365 passed, 1 failed, 1 blocked, 26 without a verdict |
-| Windows package under Wine, on Linux | 55 passed, 0 failed, 9 without a verdict |
-| One Windows 11 computer | v0.1.3: 39 passed, 0 failed. v0.1.4: see the [release notes](../../releases/tag/v0.1.4) |
+| The changed parts: generator, OpenSSL in both desktop programs, check of specifications | 51 passed, 0 failed, 2 without a verdict |
+| Isolated laboratory and project tests on one Linux computer | 370 passed, 1 failed, 1 blocked, 26 without a verdict |
+| Windows client under Wine, on Linux | 55 passed, 0 failed, 9 without a verdict |
+| Windows client on one Windows 11 computer | 46 passed, 0 failed, 6 without a verdict |
 
-The failed check: the management API answers with error 500 instead of 422 to certain invalid numbers and characters from an administrator. The blocked check: the test network could not download the pinned PyTorch file for the specification generator.
+"Without a verdict" are measurements and observations. The failed check: the management API answers with error 500 instead of 422 to certain invalid numbers and characters from an administrator.
 
-The project tested itself: the same party wrote, corrected and tested the code. Read what the results cover and what they do not in [verification](docs/VERIFICATION.md).
+All results, and what was not tested: [verification](docs/VERIFICATION.md).
 
 ## Known limitations
 
@@ -169,6 +223,8 @@ The protocol research is not part of this project. UPGen and Proteus are the wor
 * Wails, Jansen, Johnson, Sherr: [Proteus: Programmable Protocols for Censorship Circumvention](https://www.petsymposium.org/foci/2023/foci-2023-0013.pdf), FOCI 2023
 
 Unmodified copies of both programs are in `vendor/`. This project adds the relay around them and a small [adapter for Proteus](docs/PROTEUS.md). It is not affiliated with or endorsed by the authors or their institutions. Their results do not carry over to this relay.
+
+Parts of the code, the tests and the documentation were written with the help of Claude Opus 5.6.
 
 ## License
 

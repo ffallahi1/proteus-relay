@@ -21,7 +21,7 @@ Reports about UPGen or Proteus themselves belong to [UPGen](https://github.com/u
 Small corrections can go directly into a pull request. Please keep these rules:
 
 * Write what the program does, not what it is meant to do. Try every command before you add it.
-* Do not write that the relay is secure, anonymous, undetectable, audited or ready for production.
+* Do not write that the relay guarantees security, anonymity or a way around censorship, or that it is undetectable, audited or ready for production.
 * Short sentences and plain words. Explain a technical term where it appears first.
 * One fact in one place. Link to it from other pages.
 * A new picture must show the real program. Remove codes, names and addresses, and say in `docs/assets/README.md` how it was made.

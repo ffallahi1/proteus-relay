@@ -10,8 +10,8 @@ This page explains what the relay protects, against whom, and where that ends. T
 | Can somebody use the server without a profile? | No test could. |
 | Can somebody disturb the server without a profile? | **Yes.** See F-16 and the connection flood in the [list](../SECURITY.md#known-limitations). |
 | Does it hide that two computers communicate? | No. Addresses, times and amounts are visible. |
-| Is the user anonymous? | No. The operator of the server sees which device connects where. |
-| Can a network recognize or block the relay? | Not examined. |
+| Is the user anonymous? | By design at both ends, without a guarantee: the network next to the client sees only the server, and the website sees only the address of the server. The operator of the server sees which device connects where. |
+| Can a network recognize or block the relay? | It is designed to avoid that. Not examined. |
 | May the server have a public address? | Not while F-16 is open. |
 
 ## Source code and server are two things

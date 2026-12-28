@@ -18,7 +18,7 @@ Two to three minutes. A visitor should understand three things: what the relay d
 
 | No. | Seconds | Picture | Say |
 |---|---|---|---|
-| 1 | 0–15 | README with title and warning | What it is, and that it is a prototype |
+| 1 | 0–15 | README, title and first lines | What it is, and that it is a prototype |
 | 2 | 15–35 | Architecture diagram | The way of one request |
 | 3 | 35–60 | Dashboard: issue a profile | Access for each device, code shown once |
 | 4 | 60–80 | Terminal: request fails. Client: **Connect** | Nothing goes around the relay |

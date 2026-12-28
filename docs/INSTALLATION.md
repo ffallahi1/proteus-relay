@@ -20,7 +20,7 @@ The green **Code** button and the "Source code" files that GitHub adds to a rele
 | Windows client | Windows 11 x64 |
 | Build from source | additionally Git, a C compiler and Rust with [rustup](https://rustup.rs/). rustup selects Rust 1.97 by itself. |
 
-Server and clients were tested on Ubuntu 24.04, the Windows client on one Windows 11 computer ([which version](VERIFICATION.md#windows-11)). Other systems may work, but nobody has checked.
+Server and clients were tested on Ubuntu 24.04, the Windows client on one Windows 11 computer ([details](VERIFICATION.md#windows-11)). Other systems may work, but nobody has checked.
 
 ## Verify the download
 
