@@ -41,4 +41,4 @@ Commit messages: a short line that says what changes, then the reason if it is n
 
 ## Rights
 
-Contribute only what you wrote yourself or are allowed to pass on, and name the origin of foreign parts. Your contribution comes under the license of the project; see the [license section](README.md#license) of the README. As long as no license has been chosen there, please send only reports and small corrections.
+Contribute only what you wrote yourself or are allowed to pass on, and name the origin of foreign parts. Your contribution comes under the license of the project; see the [license section](README.md#license) of the README.

@@ -28,6 +28,9 @@ subprocess.run(
         "ProteusRelay",
         "--paths",
         str(root),
+        # The program does not use GNU Readline, and its license (GPL) would apply to the whole file.
+        "--exclude-module",
+        "readline",
         *extra,
         "--add-binary",
         f"{binary}:bin",
