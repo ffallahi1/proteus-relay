@@ -52,6 +52,9 @@ flowchart LR
     c1 ==>|"encrypted by<br/>the relay"| g1["Relay server"]
     g1 -->|"readable"| w1["Website"]
   end
+  w2 ~~~ x1[" "] ~~~ x2[" "]
+  style x1 fill:none,stroke:none
+  style x2 fill:none,stroke:none
 ```
 
 | | HTTP | HTTPS |

@@ -22,6 +22,8 @@ Proteus Relay puts a server in between, and this server is your own:
 ```mermaid
 flowchart LR
   A["Your device"] ==>|"encrypted"| B["Your relay server"] -->|"normal request"| C["Website"]
+  C ~~~ X[" "]
+  style X fill:none,stroke:none
 ```
 
 1. An application on your device, for example a browser, gives its request to Proteus Relay.
@@ -77,6 +79,9 @@ flowchart LR
   end
   P1 ==>|"generated<br/>protocol"| P2
   G -->|"TCP 80<br/>or 443"| W["Website"]
+  W ~~~ X1[" "] ~~~ X2[" "]
+  style X1 fill:none,stroke:none
+  style X2 fill:none,stroke:none
 ```
 
 1. The administrator generates a protocol specification, activates it on the server and issues a profile for each device. The profile contains the same specification, the server's certificate and a secret token for this device.
