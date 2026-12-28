@@ -30,7 +30,7 @@ upgen-predict = "upgen.cli:predict"
 upgen-train = "upgen.cli:train"
 
 [tool.uv]
-constraint-dependencies = ["filelock==4.2.1", "setuptools==84.2.1", "torch==2.14.1"]
+constraint-dependencies = ["filelock==4.3.0", "setuptools==84.2.1", "torch==2.14.1"]
 default-groups = ["cpu-mps", "dev"]
 conflicts = [
     [
