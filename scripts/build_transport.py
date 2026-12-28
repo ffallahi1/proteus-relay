@@ -9,7 +9,8 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 build = root / "build"
 build.mkdir(exist_ok=True)
-binary = "proteus.exe" if os.name == "nt" else "proteus"
+platform = os.environ.get("CARGO_BUILD_TARGET", "")  # set when building for another system
+binary = "proteus.exe" if os.name == "nt" or "windows" in platform else "proteus"
 target = build / "cargo-target"
 with tempfile.TemporaryDirectory(dir=build) as tmp:
     source = Path(tmp) / "proteus"
@@ -30,7 +31,7 @@ with tempfile.TemporaryDirectory(dir=build) as tmp:
     with tempfile.NamedTemporaryFile(dir=dest.parent, delete=False) as f:
         staged = Path(f.name)
     try:
-        shutil.copy2(target / "release" / binary, staged)
+        shutil.copy2(target / platform / "release" / binary, staged)
         os.replace(staged, dest)
     finally:
         staged.unlink(missing_ok=True)
