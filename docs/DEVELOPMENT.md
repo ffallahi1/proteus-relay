@@ -151,5 +151,5 @@ The same input gives the same `proteus.exe`. For the released file, the Rust sta
 2. Change the version in `relay/__init__.py`, `pyproject.toml`, `scripts/install.sh`, `deployment/Dockerfile` and `docs/openapi.json`.
 3. Update the changelog, including known problems.
 4. Build all programs, look at the list of files inside, run all tests above, and test the finished archives from a fresh folder.
-5. Create checksums, an annotated tag `vX.Y.Z` and a GitHub release with the archives and checksums.
+5. Create checksums, then a GitHub release with the archives and the checksums. Its tag `vX.Y.Z` belongs on the commit that the archives were built from.
 6. Never replace the files of a published release. Publish a new version instead.

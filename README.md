@@ -47,7 +47,7 @@ One more thing is special. Computers talk to each other in fixed languages, call
 
 **There is no guarantee.** Proteus Relay is a research prototype. In an isolated test network, both ends saw exactly what the table says ([how it was tested](#verification)). But nobody independent has tested or audited the project, and nobody has tried it against real censorship.
 
-It also does not hide everything. Whoever runs the server can see which device opens which website, and your network can see when you use the server and how much. Read the [known limitations](#known-limitations) before you use it, and do not rely on it if your safety depends on it.
+It also does not hide everything. Whoever runs the server can see which device opens which website. Your network can see when you use the server and how much. If the server is rented in your name, its address can lead to you. Read the [known limitations](#known-limitations) before you use it, and do not rely on it if your safety depends on it.
 
 ## Technical description
 
