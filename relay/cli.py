@@ -13,7 +13,7 @@ from . import VERSION
 from .client import Client
 from .network import Gateway, Policy
 from .profile import MAX_BUNDLE, MAX_SPEC, provision, unlock
-from .sidecar import Sidecar, endpoint, validate
+from .sidecar import Sidecar, encrypts_payload, endpoint, validate
 from .store import Store, audit, initialize, write_private
 
 
@@ -207,6 +207,8 @@ def main(argv=None):
             path = Path(tmp) / "candidate.psf"
             write_private(path, body)
             validate(path)
+            if not encrypts_payload(body):
+                raise ValueError("Specification does not encrypt the user data")
             print(s.stage(body))
     elif args.cmd == "activate":
         s.activate(args.digest)

@@ -2,6 +2,7 @@ import asyncio
 import contextlib
 import ipaddress
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -32,6 +33,26 @@ def validate(path):
         )
     except (subprocess.SubprocessError, OSError) as e:
         raise ValueError("Proteus could not verify this specification") from e
+
+
+def encrypts_payload(body):
+    """Whether Proteus encrypts every field that carries user data (baseline F-05).
+
+    Proteus also runs a specification without that. UPGen writes none, but a file made by hand
+    would send the inner TLS session without its outer protection.
+    """
+    text = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*', "", body.decode("utf-8", "replace"))
+    payload = re.findall(
+        r"FORMAT\s*:\s*([-\w]+)\s*;\s*FIELD\s*:\s*([-\w]+)\s*;\s*SEMANTIC\s*:\s*PAYLOAD\b", text
+    )
+    encrypted = {
+        (name, field)
+        for name, fields in re.findall(
+            r"ENCRYPT\s*([-\w]+)\s+FROM\s*[-\w]+((?:[\s,]*{[^}]*})+)", text
+        )
+        for field in re.findall(r"PTEXT\s*:\s*([-\w]+)", fields)
+    }
+    return bool(payload) and encrypted.issuperset(payload)
 
 
 def endpoint(host, port):

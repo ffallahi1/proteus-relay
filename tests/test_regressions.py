@@ -1,4 +1,4 @@
-"""Tests for the defects corrected in 0.1.1, 0.1.2 and 0.1.3.
+"""Tests for the defects corrected since 0.1.0.
 
 Each fails against the release before its correction, except the one on established sessions, which
 guards the limit introduced with F-01.
@@ -12,17 +12,20 @@ import signal
 import socket
 import struct
 import sys
+import tempfile
 import time
 import unittest
 from pathlib import Path
 
 import psutil
 import test_service as service_tests
-from test_service import ROOT, encode_host, free_port
+from test_service import ROOT, SPEC, encode_host, free_port
 
+from relay.cli import main
 from relay.network import close
 from relay.profile import provision
-from relay.store import write_private
+from relay.sidecar import validate
+from relay.store import Store, initialize, write_private
 
 # Windows has neither these signals nor a pseudo-terminal; there, terminate() ends a process at once.
 posix = unittest.skipIf(os.name == "nt", "needs POSIX signals")
@@ -299,6 +302,31 @@ class Regressions(unittest.IsolatedAsyncioTestCase):
         w.write(b"still works")
         self.assertEqual(await r.readexactly(11), b"still works")
         await close(w)
+
+
+class Specifications(unittest.TestCase):
+    def test_f05_specification_must_encrypt_the_user_data(self):
+        with tempfile.TemporaryDirectory() as d:
+            store = Store(Path(d) / "state")
+            initialize(store.root, "127.0.0.1", 8443, "Lab")
+            for spec in sorted(SPEC.parent.glob("*.psf")):
+                main(["--state", str(store.root), "stage", str(spec)])
+            good = SPEC.read_text()
+            head, crypto = good.split("@SEGMENT.CRYPTO")
+            path = Path(d) / "open.psf"
+            for text in (
+                head,  # no encryption section
+                head + "// @SEGMENT.CRYPTO" + crypto.replace("\n", " "),  # only in a comment
+                good.replace("PTEXT : payload", "PTEXT : type").replace(
+                    "CTEXT : payload", "CTEXT : type"
+                ),  # encrypts something else
+            ):
+                path.write_text(text)
+                validate(path)  # Proteus itself accepts it
+                with self.assertRaisesRegex(ValueError, "does not encrypt"):
+                    main(["--state", str(store.root), "stage", str(path)])
+            with store.db() as db:  # only the three good ones
+                self.assertEqual(db.execute("SELECT count(*) FROM specs").fetchone()[0], 3)
 
 
 if __name__ == "__main__":
