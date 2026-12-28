@@ -1,6 +1,6 @@
 # Pictures
 
-All screenshots show the real program in version 0.1.3. Nothing in them was drawn or changed afterwards. They were cut to the window, and the number of colors was reduced to make the files smaller. They contain no passwords, unlock codes, names or addresses other than `127.0.0.1` and `localhost`. The profiles and servers in them were made for the pictures and have been deleted.
+All screenshots show the real program in version 0.1.3. The windows and the dashboard of 0.1.4 are the same. Nothing in them was drawn or changed afterwards. They were cut to the window, and the number of colors was reduced to make the files smaller. They contain no passwords, unlock codes, names or addresses other than `127.0.0.1` and `localhost`. The profiles and servers in them were made for the pictures and have been deleted.
 
 ## Screenshots
 

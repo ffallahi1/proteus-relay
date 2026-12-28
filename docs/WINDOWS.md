@@ -4,11 +4,15 @@ There is a client for Windows, but no server. The server needs [Linux](LINUX.md)
 
 ## What was tested
 
-The package of v0.1.3 passed 39 checks on **one** computer with Windows 11 Home (26H2, x64), with a standard user account and with Defender and Smart App Control switched on. Server and client ran on that same computer. Not tested: a ZIP file downloaded with a browser, a real sign-out, sleep, a change of network, screen readers, Windows 10, Windows on Arm, and a server on another computer. Details: [verification](VERIFICATION.md#windows-11).
+The package of v0.1.3 passed 39 checks on **one** computer with Windows 11 Home (26H2, x64), with a standard user account and with Defender and Smart App Control switched on. Server and client ran on that same computer.
+
+v0.1.4 has the same window and starter, but a newer Python runtime and a new `proteus.exe`. It was tested with Wine on Linux, which does not replace a test on Windows. The [release notes](../../../releases/tag/v0.1.4) say whether the test on Windows 11 has been repeated.
+
+Not tested: a ZIP file downloaded with a browser, a real sign-out, sleep, a change of network, screen readers, Windows 10, Windows on Arm, and a server on another computer. Details: [verification](VERIFICATION.md#windows-11).
 
 ## Install
 
-1. Download `proteus-relay-windows-x64-0.1.3.zip` and `SHA256SUMS.txt` from the [release page](../../../releases/tag/v0.1.3).
+1. Download `proteus-relay-windows-x64-0.1.4.zip` and `SHA256SUMS.txt` from the [release page](../../../releases/tag/v0.1.4).
 2. [Compare the checksum.](INSTALLATION.md#verify-the-download)
 3. Right-click the ZIP file, choose **Extract All…** and select a folder of your own, for example `Documents\ProteusRelay`.
 4. Open `ProteusRelay.exe` in the extracted folder.

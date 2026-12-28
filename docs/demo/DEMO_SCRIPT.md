@@ -92,7 +92,7 @@ It is refused at once. After at most 20 seconds the client window shows **Connec
 
 Show [known limitations](../../SECURITY.md#known-limitations) and [not verified](../VERIFICATION.md#not-verified).
 
-> "There are 508 passed laboratory checks and 39 on one Windows computer. The tests come from the project itself, so this is no independent audit. The open problem F-16: somebody without any access can make the server use too much memory. I know where a solution would have to be, and I have not built it yet."
+> "The laboratory tests pass, except one small known error. They come from the project itself, so this is no independent audit. The open problem F-16: somebody without any access can make the server use too much memory. I know where a solution would have to be, and I have not built it yet."
 
 This part is worth its time. For a technical audience it says more about the work than another function.
 

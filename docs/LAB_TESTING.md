@@ -33,7 +33,7 @@ cd site
 openssl s_server -accept 127.0.0.1:8444 -cert ../site-cert.pem -key ../site-key.pem -WWW
 ```
 
-**Terminal 2: the server**, in the folder `proteus-relay-0.1.3`:
+**Terminal 2: the server**, in the folder `proteus-relay-0.1.4`:
 
 ```sh
 ./run --state ~/relay-demo/state init --name "Demo relay" > ~/relay-demo/staff.txt
@@ -140,7 +140,7 @@ curl -sS --cacert state/server.pem --user observer -H 'X-Relay-Action: 1' \
   -H 'Content-Type: application/json' --data '{"name":"x"}' https://127.0.0.1:9443/api/users
 ```
 
-curl asks for the password of `observer`. Expected: the first request shows the status with `"version":"0.1.3"` and `"lab":true`. The second is refused with `Administrator action required`.
+curl asks for the password of `observer`. Expected: the first request shows the status with `"version":"0.1.4"` and `"lab":true`. The second is refused with `Administrator action required`.
 
 ### 9. Traffic is not readable between client and server
 

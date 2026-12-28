@@ -2,48 +2,49 @@
 
 ## Assessment
 
-Proteus Relay 0.1.3 is a **partially verified research prototype**.
+Proteus Relay 0.1.4 is a **partially verified research prototype**.
 
 One party wrote, corrected and tested the program. That is useful, but it is **not an independent audit**. A test shows that something worked in one environment. It does not prove that there are no other errors.
 
-## Results for 0.1.3
+## Results for 0.1.4
 
 | Where | Passed | Failed | Blocked | No verdict |
 |---|---|---|---|---|
-| Isolated laboratory, Linux | 508 | 1 | 1 | 40 |
-| One Windows 11 computer | 39 | 0 | 0 | 10 |
+| Parts that changed: generator, OpenSSL in both desktop programs, check of specifications | 49 | 0 | 0 | 2 |
+| Isolated laboratory and project tests, Linux | 365 | 1 | 1 | 26 |
+| Windows package under Wine, on Linux | 55 | 0 | 0 | 9 |
+| One Windows 11 computer | see the [release notes](../../../releases/tag/v0.1.4) | | | |
 
 "No verdict" are measurements and observations.
 
-**The failed check:** the management API answers with error 500 instead of 422 to `NaN` as a number and to one invalid character. Only an administrator can send this. Nothing is stored.
+**The failed check:** the management API answers with error 500 instead of 422 to `NaN` as a number and to one invalid character. Only an administrator can send this. Nothing is stored. It is the same as in 0.1.3.
 
-**The blocked check:** the documented command for the specification generator could not finish, because the test network did not allow the download server for the pinned PyTorch file. The generator itself was tested with the same PyTorch version from another source: 48 of 48 runs gave a file, and Proteus accepted 33 of them.
+**The blocked check:** the documented command for the specification generator needs a file from the download server of PyTorch, which the test network does not allow. The generator itself was tested with the same PyTorch version from another source: 48 of 48 runs gave a file, and Proteus accepted 33 of them.
 
 ### Laboratory
 
-The laboratory consisted of Linux network namespaces on one computer: two clients, a router, the server, an internal network, and web and name servers that played the Internet. It had no connection to the real Internet. A virtual machine with Ubuntu 24.04 and systemd was used for the service tests.
+The laboratory consisted of Linux network namespaces on one computer: two clients, a router, the server, an internal network, and web and name servers that played the Internet. It had no connection to the real Internet.
 
 | Area | Result |
 |---|---|
-| Specifications, transport, SOCKS5, HTTP, HTTPS, a real browser | 101 passed, 1 blocked |
+| Specification generator | 12 passed, 1 blocked |
+| SOCKS5, HTTP, HTTPS, a real browser | 68 passed |
 | Rules for destinations, network controls | 79 passed |
 | API, dashboard, command line | 57 passed, 1 failed |
 | Database, backup, restore | 19 passed |
-| Linux desktop program on clean Ubuntu systems | 41 passed |
-| Windows package under Wine | 13 passed |
-| Security tests | 19 passed |
+| Linux desktop program | 25 passed |
+| Security tests | 20 passed |
 | Endurance, time limits, slow networks | 14 passed |
 | Performance | 1 passed |
-| Archives and dependencies | 14 passed |
-| Service on Ubuntu 24.04, documents | 22 passed |
 | The project's own tests | 18 passed |
-| Compatibility with 0.1.0, 0.1.1 and 0.1.2 | 24 passed |
-| Corrections of 0.1.1 | 64 passed |
-| F-10 and a sustained connection flood | 22 passed |
+| Compatibility with 0.1.0, 0.1.2 and 0.1.3 | 24 passed |
+| Corrections of earlier versions | 28 passed |
+
+Not repeated for 0.1.4, because the Linux transport `bin/proteus` and the service files are the same as in 0.1.3: the tests of the transport alone, connection floods, and the service on Ubuntu 24.04 with systemd in a virtual machine. They passed with 0.1.3.
 
 ### Windows 11
 
-One computer with Windows 11 Home x64, version 26H2, a standard user account, 125 % display scaling, Defender and Smart App Control on. The server ran on the same computer.
+v0.1.3 passed 39 checks on one computer with Windows 11 Home x64, version 26H2, a standard user account, 125 % display scaling, Defender and Smart App Control on. The server ran on the same computer. For v0.1.4 see the [release notes](../../../releases/tag/v0.1.4).
 
 | Area | Checked |
 |---|---|
@@ -57,7 +58,7 @@ One computer with Windows 11 Home x64, version 26H2, a standard user account, 12
 ## Not verified
 
 * Docker and Compose
-* Building the Windows program
+* Building the programs on Windows itself
 * Windows: a ZIP file downloaded with a browser, a real sign-out, sleep, a change of network, screen readers, Windows 10, Windows on Arm, more than one computer, a server on another computer
 * Linux: a full desktop session (the tests used a virtual X11 screen), other distributions
 * Cryptographic design, traffic analysis, resistance to real censorship
@@ -84,7 +85,8 @@ These are measurements on single computers, not promises.
 
 | Version | Date | Content |
 |---|---|---|
-| **0.1.3** | 25 December 2026 | Current. Corrects two mistakes of 0.1.2 and wrong statements in its documents; the decrypted specification no longer stays on disk. |
+| **0.1.4** | 28 December 2026 | Current. Security release: newer OpenSSL and other libraries, nine corrections, a license. |
+| 0.1.3 | 25 December 2026 | Corrects two mistakes of 0.1.2 and wrong statements in its documents; the decrypted specification no longer stays on disk. |
 | 0.1.2 | 25 December 2026 | Ten corrections after a second verification. Replaced, because it introduced two new mistakes. |
 | 0.1.1 | 25 December 2026 | Six corrections, three of them severe |
 | 0.1.0 | 25 November 2026 | First release. Do not use it. |
@@ -95,13 +97,13 @@ The versions 0.1.0 to 0.1.3 were made as archives before this repository existed
 
 ## Does this repository match the release?
 
-The program files in the repository are those of the archive `proteus-relay-0.1.3.zip`, byte for byte. Only documents, GitHub files, ignore rules and license texts were added or changed. To check this, unpack the archive next to the clone and compare the folders:
+The archive `proteus-relay-0.1.4.zip` contains the files of this repository, the built programs `bin/proteus` and `packages/ProteusRelay`, the Python package and a list of checksums. The documents in the repository can be newer. To compare, unpack the archive next to the clone:
 
 ```sh
-for d in relay protocol scripts tests deployment vendor; do diff -r proteus-relay-0.1.3/$d proteus-relay/$d && echo "$d: identical"; done
+for d in relay protocol scripts tests deployment vendor; do diff -r proteus-relay-0.1.4/$d proteus-relay/$d && echo "$d: identical"; done
 ```
 
-The archive also contains the raw records of older test runs in `evidence/`. They are not in the repository, except for one file that a script needs.
+Every file of the archive is listed in its `SHA256SUMS.txt`.
 
 ## Repeat the tests
 

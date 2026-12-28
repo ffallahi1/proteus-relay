@@ -9,7 +9,7 @@ Choose one way:
 | Use the client on Windows 11 | [Windows](WINDOWS.md) |
 | Read, change or test the code | [Git clone](#build-from-a-git-clone) |
 
-The green **Code** button and the "Source code" files that GitHub adds to a release contain no built programs. Use `proteus-relay-0.1.3.zip` if you do not want to build anything.
+The green **Code** button and the "Source code" files that GitHub adds to a release contain no built programs. Use `proteus-relay-0.1.4.zip` if you do not want to build anything.
 
 ## Requirements
 
@@ -20,16 +20,11 @@ The green **Code** button and the "Source code" files that GitHub adds to a rele
 | Windows client | Windows 11 x64 |
 | Build from source | additionally Git, a C compiler and Rust with [rustup](https://rustup.rs/). rustup selects Rust 1.97 by itself. |
 
-Everything was tested on Ubuntu 24.04 and on one Windows 11 computer. Other systems may work, but nobody has checked.
+Server and clients were tested on Ubuntu 24.04, the Windows client on one Windows 11 computer ([which version](VERIFICATION.md#windows-11)). Other systems may work, but nobody has checked.
 
 ## Verify the download
 
-Compare the SHA-256 checksum of the downloaded file with `SHA256SUMS.txt` from the release page:
-
-```text
-0bf0bac08a45eb308451aeef331747af9e9947996e37be96170c2eda7c439b0d  proteus-relay-0.1.3.zip
-9965f949f5cc91ff3acab4506cfeab19938061902b25f74887f340a74ac45b00  proteus-relay-windows-x64-0.1.3.zip
-```
+Compare the SHA-256 checksum of the downloaded file with `SHA256SUMS.txt` from the release page.
 
 Linux, in the folder with the downloaded files:
 
@@ -42,22 +37,22 @@ Each file you have must be reported as `OK`.
 Windows PowerShell:
 
 ```powershell
-Get-FileHash .\proteus-relay-windows-x64-0.1.3.zip -Algorithm SHA256
+Get-FileHash .\proteus-relay-windows-x64-0.1.4.zip -Algorithm SHA256
 ```
 
-The value after `SHA256` must be the one above. Upper and lower case do not matter.
+The value after `SHA256` must be the one in `SHA256SUMS.txt`. Upper and lower case do not matter.
 
 A matching checksum proves that you have the file that was published. It does not prove who made it, because the files are not signed.
 
 ## Install from the release archive
 
 ```sh
-unzip proteus-relay-0.1.3.zip
-cd proteus-relay-0.1.3
+unzip proteus-relay-0.1.4.zip
+cd proteus-relay-0.1.4
 sh scripts/install.sh
 ```
 
-The script creates `.venv`, installs the pinned Python packages after checking their hashes, and prints two versions at the end: `proteus 0.3.0` and `0.1.3`.
+The script creates `.venv`, installs the pinned Python packages after checking their hashes, and prints two versions at the end: `proteus 0.3.0` and `0.1.4`.
 
 From then on `./run` starts the program: `./run --help`. To try it, use `.venv/bin/python scripts/demo.py`. To run a server, continue with [Linux](LINUX.md).
 
@@ -85,7 +80,7 @@ Start the graphical client with `./run desktop`. If Python reports that `tkinter
 
 ## Upgrade
 
-Clients and servers of the versions 0.1.0 to 0.1.3 work together. Use 0.1.3 on both sides, because older versions have known defects.
+Clients and servers of the versions 0.1.0 to 0.1.4 work together. Use 0.1.4 on both sides, because older versions have known defects.
 
 * **Server:** make a [backup](OPERATIONS.md#backup-and-restore), install the new version in a new folder, stop the old server and start the new one with the same `--state` folder. Going back to the older version with the same folder was tested.
 * **Client:** close the program and replace it. Saved profiles stay.

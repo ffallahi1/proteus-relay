@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Look for the message or the symptom. The messages are those of v0.1.3.
+Look for the message or the symptom. The messages are those of v0.1.4.
 
 ## Installation
 

@@ -30,7 +30,7 @@ Its settings have no field for a SOCKS5 password. On a computer that you use alo
 
 ## Do client and server need the same version?
 
-No. All versions from 0.1.0 to 0.1.3 work together. But both sides need the same protocol specification, and old versions have known defects. Use 0.1.3.
+No. All versions from 0.1.0 to 0.1.4 work together. But both sides need the same protocol specification, and old versions have known defects. Use 0.1.4.
 
 ## Is there a client for macOS, Android or iOS?
 
@@ -42,7 +42,7 @@ They are large and change completely with every build. Git would keep every copy
 
 ## May I use this code in my own project?
 
-See the [license section](../README.md#license) of the README.
+Yes, under the conditions of the BSD 3-Clause License. The parts of others have their own licenses. See the [license section](../README.md#license) of the README.
 
 ## Is "partially verified" a certificate?
 

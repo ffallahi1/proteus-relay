@@ -9,7 +9,7 @@ What each part does and where it is in the repository. For the connections betwe
 | `cli.py` | Command line for server and client. Starts the server: gateway, Proteus process and management in the right order, and stops everything when one of them fails or a stop signal arrives. Also backup and restore. |
 | `client.py` | The client without a window. Opens the local SOCKS5 proxy, checks the user name and password of the application, and opens one connection to the server for each request. |
 | `network.py` | The gateway and everything both sides share: address parsing, the framing of data, the rules for destinations, session limits and time limits. |
-| `sidecar.py` | Starts the Proteus program, waits until it is ready, stops it, and runs `proteus check` on a specification. |
+| `sidecar.py` | Starts the Proteus program, waits until it is ready, stops it, runs `proteus check` on a specification and looks whether the specification encrypts the user data. |
 | `profile.py` | Creates and opens the encrypted device profiles and sets up TLS on both sides. |
 | `store.py` | The SQLite database: users, devices, specifications, settings, staff passwords, history. Also creates the server's certificate and key. |
 | `management.py` | HTTPS API and web server for the dashboard. |
@@ -41,7 +41,8 @@ More in [Proteus in this project](PROTEUS.md).
 | `demo.py` | A complete temporary installation on one computer |
 | `generate.py` | Generates and checks one protocol specification |
 | `build_transport.py` | Builds `bin/proteus` from `vendor/proteus` and `protocol/` |
-| `build_desktop.py`, `desktop_entry.py` | Build the single-file desktop program with PyInstaller |
+| `build_desktop.py`, `desktop_entry.py`, `linux-desktop.lock` | Build the single-file desktop program with PyInstaller |
+| `build_windows.py` | Builds the Windows package on Linux, with the starter from `deployment/windows/` |
 | `baseline.py` | Tests the Proteus program alone, without the relay |
 | `desktop_test.py`, `packaged_test.py`, `dashboard_test.py` | Operate the real window, the built program and the dashboard |
 | `benchmark.py` | Measures download speed and connection time |

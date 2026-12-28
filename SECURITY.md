@@ -8,7 +8,7 @@ Proteus Relay is a **research prototype**. It is partially verified and not made
 
 ## Known limitations
 
-State: v0.1.3, 27 December 2026.
+State: v0.1.4, 28 December 2026.
 
 ### F-16: memory use by senders without access (open)
 
@@ -23,22 +23,27 @@ Severity: medium. The transport sets no upper limit for the memory that senders 
 | **Connection flood** (F-01, remaining part; the original finding was rated high). A sustained flood of new connections can occupy all 64 connection slots. Service returns within 10 to 40 seconds after the flood ends. | In the laboratory, a firewall limit for simultaneous connections per source protected the service. A limit for the connection rate alone did not. |
 | **End of slow transfers** (F-10, remaining part; the original finding was rated medium). A receiver that needs more than 30 seconds for the last part of a finished transfer loses it, without an error. In a test, 5 MiB arrived complete at 25 KiB/s and faster, but not at 18 KiB/s. | Compare checksums of important files. |
 | **Finished sessions** (I-10) can stay open for up to 30 seconds and are then not counted in the limit of eight sessions per user. | – |
-| **Specifications without encryption** (F-05, low). The checker accepts one if somebody writes it by hand. UPGen does not produce these. TLS inside still protects the content. | Use only specifications that you generated with UPGen. |
+| **Old specifications without encryption** (F-05, low). Since 0.1.4, `stage` refuses a specification that does not encrypt the user data. One that an older version has loaded keeps working. UPGen does not produce these. TLS inside still protects the content. | If you once wrote a specification by hand, replace it by a generated one. |
 | **Error 500** (I-01). The management API answers with error 500 instead of 422 to a few invalid inputs. Only the administrator can send them, and nothing is stored. | – |
-| **Windows package not reproducible** (F-04). The source code of its small starter program and one build patch are not in this repository. | [Origin of the parts](docs/DEVELOPMENT.md#the-windows-package) |
+| **Local programs can lock the administrator out for a moment.** After 20 wrong logins in a minute, the management page refuses everybody for the rest of that minute. It is reachable only on the server itself. | Let no strangers work on the server computer. |
+| **Name lookups.** A device that has access can keep the server busy with slow name lookups and delay the requests of others. | Revoke the device. |
 | **No signatures.** The Windows program and the archives are not signed. | Compare the [checksums](docs/INSTALLATION.md#verify-the-download). |
 
 ### Notices about dependencies
 
-**`filelock` 4.2.1, only in the specification generator.** About 30 vulnerabilities in this package were published after the release. Version 4.3.0 corrects them. PyTorch needs the package, and `scripts/generate.py` installs it. Most of the notices describe attacks by another user account of the same computer. Server and clients do not contain it. Until a new version of this project uses the corrected package, generate specifications only on a computer or in a virtual machine that nobody else uses.
+Checked on 27 December 2026 against the advisories of GitHub, the CVE List, RustSec, PyPI, Python and OpenSSL. Scanners can report the following although nothing can be corrected or needs to be:
 
-**`curve25519-dalek` 4.1.3, in Proteus.** Scanners report [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620) for this package. The error is in code for AVX-512 processors that only exists in builds with a nightly Rust compiler, and the notice says that X25519 is not affected. The released programs were built with stable Rust, and neither `bin/proteus` nor `proteus.exe` contains such instructions. The notice therefore does not apply to them.
+**`curve25519-dalek` 4.1.3, in Proteus.** [RUSTSEC-2026-0620](https://rustsec.org/advisories/RUSTSEC-2026-0620). The error is in code for AVX-512 processors that only exists in builds with a nightly Rust compiler, and the notice says that X25519 is not affected. The released programs were built with stable Rust and do not contain this code.
 
-**OpenSSL in the desktop programs.** The Linux program `packages/ProteusRelay` contains OpenSSL 3.6.5. The [support for this series](https://openssl-library.org/roadmap) ended on 1 November 2026, so it gets no more corrections. The Windows package contains 3.5.9 from a supported series. The newer 3.5.10 corrects 13 vulnerabilities. OpenSSL rates all of them as low, and most concern functions that this program does not use, such as QUIC, DANE and CMS. The next version of this project should contain current libraries. On Linux, `./run desktop` uses the OpenSSL of the installed Python instead.
+**`black` 26.10.0, in the lock file of the specification generator.** CVE-2026-114134 concerns a GitHub Action of Black. The generator does not install the package.
 
-**Packages in `vendor/`.** Scanners can also report old packages there. The files are unmodified copies of the original projects. The build uses the versions from `protocol/`.
+**OpenSSL 3.5.10 and 4.1.1.** The desktop programs use 3.5.10, the newest release of the series with long-term support. `cryptography` contains 4.1.1. OpenSSL published three more notices of low severity on 22 December 2026 and announced corrected releases for 26 January 2027. This program does not use the affected functions.
 
-The Python packages of server and clients had no known vulnerabilities on 27 December 2026. The other libraries inside the two desktop programs were not checked for vulnerabilities.
+**SQLite, Expat, zlib and bzip2 in the desktop programs.** There are known vulnerabilities for the versions inside, and no newer builds from the two sources that this project uses. The desktop programs do not read XML and do not open databases or archives of others, so nothing from outside reaches these functions.
+
+**Python 3.12.16 and 3.13.18.** Python has published ten notices since October that are not corrected in these two series yet. The program does not use the affected functions.
+
+**Packages in `vendor/`.** The files are unmodified copies of the original projects. The build uses the versions from `protocol/`.
 
 ### Not examined
 
@@ -46,7 +51,7 @@ The Python packages of server and clients had no known vulnerabilities on 27 Dec
 * traffic analysis, and whether the relay can be recognized or blocked
 * censorship systems and real filtering networks
 * high load over days
-* Docker, Windows versions other than one Windows 11 computer, and more in [verification](docs/VERIFICATION.md#not-verified)
+* Docker and most versions of Linux and Windows. More in [verification](docs/VERIFICATION.md#not-verified)
 
 What the relay protects and what it does not: [security and limitations](docs/SECURITY_AND_LIMITATIONS.md).
 

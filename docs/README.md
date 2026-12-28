@@ -1,6 +1,6 @@
 # Documentation
 
-These pages describe v0.1.3. Start with the [README](../README.md) for a short overview.
+These pages describe v0.1.4. Start with the [README](../README.md) for a short overview.
 
 ## I want to …
 

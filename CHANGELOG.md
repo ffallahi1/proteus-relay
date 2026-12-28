@@ -2,17 +2,39 @@
 
 All releases of Proteus Relay, newest first. Findings have fixed numbers (F-01, F-02, …) that are used in all documents. Corrections of earlier statements stay visible here.
 
-## Notes after the release of 0.1.3 (27 December 2026)
+## 0.1.4 (28 December 2026)
 
-The program files of 0.1.3 are unchanged. These points were found while the project was prepared for publication:
+A security release after a review of all dependencies, built programs and the project's own code. It contains no new functions. The wire version, database schema, profile format and configuration are unchanged; clients and servers from 0.1.0 to 0.1.4 work together. The numbers with SA come from this review.
 
-* **License texts missing in the archive.** `packages/ProteusRelay` in `proteus-relay-0.1.3.zip` contains GNU Readline (GPL-3.0) and other libraries without their license texts. The texts are now in [`licenses/linux-desktop/`](licenses/linux-desktop/README.md) and in an additional file of the release.
-* **New vulnerabilities in a package of the specification generator.** `filelock` 4.2.1 should be replaced by 4.3.0 or newer. Not corrected yet. Server and clients do not contain it; see the [security policy](SECURITY.md#notices-about-dependencies).
-* **Older OpenSSL versions in the desktop programs.** The Linux program contains 3.6.5 from a series that is no longer supported, the Windows package 3.5.9. Not corrected yet; see the [security policy](SECURITY.md#notices-about-dependencies).
-* **A dependency notice.** Scanners report RUSTSEC-2026-0620 for `curve25519-dalek` 4.1.3. It does not apply to the released programs; see the [security policy](SECURITY.md#notices-about-dependencies). `SECURITY_REVIEW.md` in the archive says that the last scan had no findings. That was true for the scan of November.
-* **Unclear messages of the command-line client.** It ends without a message if the server cannot be reached, and with a long Python error if the device is revoked or expired. F-18 in 0.1.2 corrected only other cases. Not corrected yet.
-* **Two workflow files in the archive were never run**, and one of their checks is known to stop. The repository has a [new one](docs/DEVELOPMENT.md#checks-on-github).
-* The documents were reorganized for the repository. Files such as `docs/RELEASE_STATUS.md`, which the entries below mention, exist only in the archive and in the Git history.
+| ID | Severity | Corrected | Where |
+|---|---|---|---|
+| SA-02 | Medium | The Linux desktop program contained OpenSSL 3.6.5. The support for that series ended on 1 November 2026. It now contains 3.5.10 from the series with long-term support. | `packages/ProteusRelay`, `scripts/linux-desktop.lock` |
+| SA-01 | Low | `filelock` 4.2.1 in the specification generator had 30 known vulnerabilities. Replaced by 4.3.0, the first version that corrects all of them. The generator makes the same specifications as before. | `protocol/generator.toml`, `protocol/generator.lock` |
+| SA-03 | Low | The Windows package contained OpenSSL 3.5.9. It now uses a newer build of the same Python version with OpenSSL 3.5.10, SQLite 3.55.0 and other newer libraries. | Windows package |
+| SA-04 | Low | `cryptography` 50.0.2 contained OpenSSL 4.0.3 with 19 known vulnerabilities. Replaced by 51.0.1 with OpenSSL 4.1.1. | `requirements.lock`, `dev.lock` |
+| SA-05 | Low | The Linux desktop program looked for the configuration of OpenSSL in a folder of the build computer below `/home`. Another user of the same computer who could create this folder could have run own code in the program. The folder is now below `/opt`, where only root can create it. | `packages/ProteusRelay` |
+| SA-06 | Low | The Docker image used Python 3.12.14. Twelve corrections of Python were missing. | `deployment/Dockerfile` |
+| SA-07 | Low | `proteus.exe` was still the file of 0.1.0 and did not have a later correction (F-09). It is now built from the current source. | Windows package |
+| F-04 | Low | The starter of the Windows package had no source code, and nobody could build the package. Both are in the repository now. The starter compiles to exactly the file of the earlier releases. | `deployment/windows/`, `scripts/build_windows.py` |
+| F-05 | Low | The server accepted a specification that sends the user data without the outer encryption. The command `stage` now refuses it. Specifications that are already loaded keep working. | `relay/cli.py`, `relay/sidecar.py` |
+
+**License.** The project's own code is now available under the [BSD 3-Clause License](LICENSE). Both archives contain the license texts of all parts. The Linux desktop program no longer contains GNU Readline and ncurses, which it never used.
+
+**Corrected statements.**
+
+* The documents said that the reports about `filelock` appeared after the release of 0.1.3. In fact they were published on 4 December 2026, three weeks before it. The last search for known vulnerabilities had been in November.
+* They also said that the corrections missing in `proteus.exe` concern the server role only. For F-09 that was wrong, because client and server share this code.
+
+### Known issues
+
+* **F-16 is still open.** Do not run the server on a public address. See the [security policy](SECURITY.md#known-limitations), which also lists the other open points.
+* **Unclear messages of the command-line client.** It ends without a message if the server cannot be reached, and with a long Python error if the device is revoked or expired.
+
+### Upgrading
+
+Replace the application, or install the server in a new directory and start 0.1.4 with the same state directory, after a backup. Saved profiles stay where they are.
+
+If you want to scan the files yourself: some notices remain and do not apply. They are explained in the [security policy](SECURITY.md#notices-about-dependencies).
 
 ## 0.1.3 (25 December 2026)
 

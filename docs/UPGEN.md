@@ -42,7 +42,7 @@ UPGen is needed only to make a specification. Server and client contain Proteus,
 
 ## Generate a specification
 
-The computer needs Python 3.12, uv, curl, Internet access and several gigabytes of free space, because UPGen uses PyTorch. It does not have to be the server. Use one that nobody else uses: a package that is installed here has [known vulnerabilities](../SECURITY.md#notices-about-dependencies).
+The computer needs Python 3.12, uv, curl, Internet access and several gigabytes of free space, because UPGen uses PyTorch. It does not have to be the server.
 
 ```sh
 .venv/bin/python scripts/generate.py private.psf
@@ -52,7 +52,7 @@ The script downloads the example model, compares its SHA-256 with `protocol/pins
 
 Not every generated specification passes: in a test, Proteus accepted 33 of 48. If the script reports that Proteus could not verify the specification, run it again.
 
-> In the last test run this command could not finish, because the test network did not allow the PyTorch download server. The generator itself was tested with the same PyTorch version from another source.
+> The test network does not allow the PyTorch download server. Everything else in this command was tested, with the same PyTorch version from another source.
 
 `--seed 702` repeats most of the choices. The result still differs in a few places each time, for example in the random password. Keep the file itself if you need exactly the same protocol again.
 
@@ -63,7 +63,7 @@ digest=$(./run --state relay-state stage private.psf)
 ./run --state relay-state activate "$digest"
 ```
 
-* `stage` checks the file again and stores it under its SHA-256. The running server is not affected.
+* `stage` checks the file again and stores it under its SHA-256. It refuses a specification that does not encrypt the user data. The running server is not affected.
 * `activate` selects it for the **next start** of the server.
 
 A specification is not a password: everybody with a profile has it. But treat it as confidential, because an observer who has it can recognize the protocol.

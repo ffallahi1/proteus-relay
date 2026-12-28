@@ -82,6 +82,6 @@ After code 0, both sides send records: two bytes with the length, then up to 16,
 
 ## Compatibility
 
-The version number is 1 in all releases from 0.1.0 to 0.1.3, and they work together in both directions. A change of this format needs a new number. Both sides also need the same specification, byte for byte. If it differs, the connection fails.
+The version number is 1 in all releases from 0.1.0 to 0.1.4, and they work together in both directions. A change of this format needs a new number. Both sides also need the same specification, byte for byte. If it differs, the connection fails.
 
 All limits and time limits: [configuration](CONFIGURATION.md#fixed-limits). Code: `relay/client.py`, `relay/network.py`, `protocol/fixed.rs`.

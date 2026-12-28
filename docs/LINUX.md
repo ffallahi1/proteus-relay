@@ -77,14 +77,14 @@ From another computer, use an SSH tunnel for port 9443 in the same way as above.
 
 ### Run as a system service
 
-The unit `deployment/proteus-relay.service` was tested on Ubuntu 24.04. It runs the server as its own user without special rights, limits memory to 384 MiB and restarts it after a failure.
+The unit `deployment/proteus-relay.service` was tested on Ubuntu 24.04 with v0.1.3 and has not changed since. It runs the server as its own user without special rights, limits memory to 384 MiB and restarts it after a failure.
 
-Start in the folder that contains the unpacked folder `proteus-relay-0.1.3`. Create the account, copy the program and install it. On Ubuntu 24.04 this uses the Python 3.12 of the system. On another system, install Python 3.12 for all users first: a Python that uv downloads into your home folder is not readable for the service.
+Start in the folder that contains the unpacked folder `proteus-relay-0.1.4`. Create the account, copy the program and install it. On Ubuntu 24.04 this uses the Python 3.12 of the system. On another system, install Python 3.12 for all users first: a Python that uv downloads into your home folder is not readable for the service.
 
 ```sh
 sudo useradd --system --home-dir /var/lib/proteus-relay --shell /usr/sbin/nologin proteus-relay
 sudo install -d -o proteus-relay -g proteus-relay -m 0700 /var/lib/proteus-relay
-sudo cp -r proteus-relay-0.1.3 /opt/proteus-relay
+sudo cp -r proteus-relay-0.1.4 /opt/proteus-relay
 sudo chown -R "$USER" /opt/proteus-relay
 cd /opt/proteus-relay
 sh scripts/install.sh

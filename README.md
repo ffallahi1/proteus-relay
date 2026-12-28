@@ -2,14 +2,14 @@
 
 A self-hosted TCP relay for single applications. Between client and server, the traffic uses a network protocol that [UPGen](https://github.com/unblockable/upgen) generated and [Proteus](https://github.com/unblockable/proteus) runs. A TLS 1.3 connection inside that protocol identifies the server and protects the data.
 
-**Release:** v0.1.3, 25 December 2026 · **Status:** research prototype, partially verified · [Download](../../releases/tag/v0.1.3) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md)
+**Release:** v0.1.4, 28 December 2026 · **Status:** research prototype, partially verified · [Download](../../releases/tag/v0.1.4) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md)
 
 > [!WARNING]
 > **Do not run the server on a public address.** A sender without any credentials can make the transport use more and more memory (open issue F-16). No tested protection exists. The project has not been audited independently, and nobody has examined its cryptographic design or its resistance to traffic analysis or real censorship. Use it in a lab or on a private network. See [known limitations](SECURITY.md#known-limitations).
 
 ![Recording: a request fails while the client is disconnected, then HTTP and HTTPS requests succeed through the relay, a forbidden destination is refused, and access ends after the administrator revokes the device](docs/assets/screenshots/demo.gif)
 
-*A real run of v0.1.3 on Linux. Test websites, server and client are on one computer. How to repeat it: [demonstration script](docs/demo/DEMO_SCRIPT.md).*
+*A real run on Linux, recorded with v0.1.3. Test websites, server and client are on one computer. How to repeat it: [demonstration script](docs/demo/DEMO_SCRIPT.md).*
 
 ## What it is for
 
@@ -50,11 +50,10 @@ More: [architecture](docs/ARCHITECTURE.md), [client and server communication](do
 
 ## Download
 
-| File on the [release page](../../releases/tag/v0.1.3) | Contents |
+| File on the [release page](../../releases/tag/v0.1.4) | Contents |
 |---|---|
-| `proteus-relay-0.1.3.zip` | Source, server, Linux client and built Linux programs |
-| `proteus-relay-windows-x64-0.1.3.zip` | Windows client, ready to run, not signed |
-| `proteus-relay-0.1.3-third-party-notices.zip` | License texts that are missing in the first file |
+| `proteus-relay-0.1.4.zip` | Source, server, Linux client and built Linux programs |
+| `proteus-relay-windows-x64-0.1.4.zip` | Windows client, ready to run, not signed |
 | `SHA256SUMS.txt` | Checksums |
 
 Compare the checksum before you use a file: [how to verify a download](docs/INSTALLATION.md#verify-the-download).
@@ -64,8 +63,8 @@ Compare the checksum before you use a file: [how to verify a download](docs/INST
 You need Ubuntu 24.04 or a similar x86-64 system with a graphical desktop, `unzip`, `curl` and [uv](https://docs.astral.sh/uv/getting-started/installation/). `install.sh` downloads the pinned Python packages into the folder `.venv`. The demo listens on this computer only and deletes its data at the end.
 
 ```sh
-unzip proteus-relay-0.1.3.zip
-cd proteus-relay-0.1.3
+unzip proteus-relay-0.1.4.zip
+cd proteus-relay-0.1.4
 sh scripts/install.sh
 .venv/bin/python scripts/demo.py
 ```
@@ -91,24 +90,26 @@ Next steps: [install a server](docs/LINUX.md), [use the Windows client](docs/WIN
 |---|---|
 | <img src="docs/assets/screenshots/windows-client.png" width="380" alt="Windows client, connected, with counters for sent and received bytes"> | <img src="docs/assets/screenshots/dashboard.png" width="440" alt="Dashboard with users, devices, expiry dates and revoke buttons"> |
 
-These are pictures of v0.1.3 in use. [All pictures and how they were made](docs/assets/README.md).
+These pictures were taken with v0.1.3. v0.1.4 looks the same. [All pictures and how they were made](docs/assets/README.md).
 
 ## Platforms
 
 | Platform | State |
 |---|---|
-| Server on Ubuntu 24.04, x86-64 | Tested, also as a systemd service in a virtual machine |
+| Server on Ubuntu 24.04, x86-64 | Tested. As a systemd service in a virtual machine: v0.1.3 |
 | Client on Ubuntu 24.04, x86-64 | Tested on a virtual X11 screen |
-| Client on Windows 11, x64 | Tested on **one** computer |
+| Client on Windows 11, x64 | v0.1.3 was tested on **one** computer. v0.1.4: see the [release notes](../../releases/tag/v0.1.4) |
 | Server with Docker or Compose | Files included, **not tested** |
 | Other Linux distributions, Windows 10, Windows on Arm, macOS | **Not tested** |
 
 ## Verification
 
-| What was tested for v0.1.3 | Result |
+| What was tested for v0.1.4 | Result |
 |---|---|
-| Isolated laboratory network on one Linux computer | 508 passed, 1 failed, 1 blocked, 40 without a verdict |
-| One Windows 11 computer | 39 passed, 0 failed, 10 without a verdict |
+| The changed parts: generator, OpenSSL in both desktop programs, check of specifications | 49 passed, 0 failed, 2 without a verdict |
+| Isolated laboratory and project tests on one Linux computer | 365 passed, 1 failed, 1 blocked, 26 without a verdict |
+| Windows package under Wine, on Linux | 55 passed, 0 failed, 9 without a verdict |
+| One Windows 11 computer | v0.1.3: 39 passed, 0 failed. v0.1.4: see the [release notes](../../releases/tag/v0.1.4) |
 
 The failed check: the management API answers with error 500 instead of 422 to certain invalid numbers and characters from an administrator. The blocked check: the test network could not download the pinned PyTorch file for the specification generator.
 
@@ -145,9 +146,9 @@ protocol/      Rust adapter for Proteus, build patches, pinned versions
 vendor/        unmodified copies of UPGen and Proteus at fixed revisions
 scripts/       install, demo, build and check scripts
 tests/         automated tests and three public test specifications
-deployment/    systemd unit, Dockerfile, Compose file
+deployment/    systemd unit, Dockerfile, Compose file, starter for Windows
 docs/          documentation, pictures, demonstration
-licenses/      third-party license texts
+licenses/      license texts of third parties
 ```
 
 Built programs are not in the repository. They are files of the [release](../../releases).
@@ -171,6 +172,6 @@ Unmodified copies of both programs are in `vendor/`. This project adds the relay
 
 ## License
 
-**No license has been chosen for the project's own code yet.** Until then all rights are reserved: you can read the code here and fork it on GitHub, but you have no permission to use, change or distribute it beyond that.
+The project's own code and documents are available under the [BSD 3-Clause License](LICENSE): you may use, change and distribute them, also in other products, as long as you keep the notice and do not advertise with the names of the authors. There is no warranty.
 
 UPGen, Proteus and all other third-party parts keep their own licenses. See [third-party notices](THIRD_PARTY_NOTICES.md).
